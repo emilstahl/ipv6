@@ -55,6 +55,6 @@
     "@parcel/reporter-dev-server": "^2.16.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.66.1"
   }
 }
