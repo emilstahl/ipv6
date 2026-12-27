@@ -1,24 +1,153 @@
 ---
 import Layout from '../layouts/layout.astro';
+
+// Each digit is a 5×7 grid of bits.
+const four = ['00010', '00110', '01010', '10010', '11111', '00010', '00010'];
+const zero = ['01110', '10001', '10001', '10001', '10001', '10001', '01110'];
+const digits = [four, zero, four].map((rows) => [...rows.join('')]);
 ---
 
 <Layout title="Siden findes ikke – IPv6-adresse.dk" noindex>
-  <div class="wrap">
-    <h1>Siden findes ikke</h1>
-    <p>
-      <a class="button" href="/">
-        Gå til forsiden
-      </a>
-    </p>
-  </div>
+  <section>
+    <div class="wrap">
+      <div class="code" aria-hidden="true">
+        {digits.map((bits, digit) => (
+          <div class="digit">
+            {bits.map((bit, i) => (
+              <i class:list={{ one: bit === '1' }} style={`--delay: ${digit * 200 + (i % 5) * 40 + i * 12}ms`} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <h1>
+        <span class="status">Fejl 404:</span> Pakken nåede aldrig frem
+      </h1>
+      <p>Der er ingen rute til den side. 340 sekstillioner sekstillioner IPv6-adresser, og så ramte du lige den her.</p>
+      <code hidden></code>
+      <div class="actions">
+        <a class="button" href="/">
+          Gå til forsiden
+        </a>
+        <a href="/#udbydere">Se alle udbydere</a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
+<script>
+  const path = document.querySelector('code')!;
+  path.textContent = `Destination unreachable: ${location.pathname}`;
+  path.hidden = false;
+</script>
+
 <style>
+  section {
+    background: var(--hero);
+    color: white;
+    text-align: center;
+  }
+
   .wrap {
-    padding-block: 64px 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding-block: 80px 96px;
+  }
+
+  .code {
+    display: flex;
+    gap: clamp(20px, 5vw, 56px);
+    width: min(620px, 100%);
+    margin-bottom: 24px;
+  }
+
+  .digit {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(4px, 1vw, 8px);
+  }
+
+  i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--zero);
+    transition: scale 150ms;
+  }
+
+  .one {
+    background: var(--green);
+    box-shadow: 0 0 14px rgb(52 255 145 / 45%);
+  }
+
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   p {
-    margin-top: 32px;
+    max-width: 560px;
+    font-size: 20px;
+    color: var(--soft);
+  }
+
+  code {
+    color: var(--orange);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .button {
+    background: var(--green);
+    color: var(--hero);
+  }
+
+  .actions a {
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 850px) {
+    .wrap {
+      padding-block: 48px 56px;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .one {
+      animation: light 500ms var(--delay) backwards;
+    }
+
+    i:hover {
+      scale: 1.6;
+    }
+  }
+
+  @keyframes light {
+    from {
+      background: var(--zero);
+      box-shadow: none;
+      scale: 0.5;
+    }
   }
 </style>
