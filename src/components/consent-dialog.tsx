@@ -25,8 +25,8 @@ export default function ConsentDialog() {
       <h2 id="consent-title">Må vi tjekke din forbindelse?</h2>
       <p id="consent-text">
         Din browser har bedt om ikke at blive sporet. For at se, om du har IPv6, skal den kontakte den eksterne tjeneste{' '}
-        <a href="https://www.ipify.org">ipify</a>, som dermed får din IP-adresse at se. Vi gør det kun, hvis du siger
-        ja.
+        <a href="https://ipinfo.io">IPInfo</a>, som dermed får dine IPv4- og IPv6-adresser at se og fortæller os,
+        hvilket netværk og land de hører til. Vi gør det kun, hvis du siger ja.
       </p>
       <div className={styles.actions}>
         <button type="button" className="button" onClick={() => setConsent('denied')}>
