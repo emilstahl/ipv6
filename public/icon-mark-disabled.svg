@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="FavIcon">
+<path id="Ellipse 1" d="M86.3945 40.6136C86.3945 60.8347 57.0367 96.6606 49.6972 96.6606C42.3578 96.6606 13 60.8347 13 40.6136C13 20.3925 29.4299 4 49.6972 4C69.9646 4 86.3945 20.3925 86.3945 40.6136Z" fill="url(#paint0_radial_0_6)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_6" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(13 11.7982) rotate(36.2063) scale(118.815 94.1111)">
+<stop stop-color="#FFBA34"/>
+<stop offset="0.0001" stop-color="#FF8934"/>
+<stop offset="1" stop-color="#C92C6E"/>
+</radialGradient>
+</defs>
+</svg>
