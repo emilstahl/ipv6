@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Ellipse 2" cx="24" cy="24" r="24" fill="url(#paint0_radial_0_19)"/>
+<defs>
+<radialGradient id="paint0_radial_0_19" cx="0" cy="0" r="1" gradientTransform="matrix(62.7 36.3564 -36.3564 39.3373 6.84152e-07 4.0396)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#34FF91"/>
+<stop offset="1" stop-color="#2CC974"/>
+</radialGradient>
+</defs>
+</svg>

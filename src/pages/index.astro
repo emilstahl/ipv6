@@ -1,4 +1,41 @@
 ---
+import { siGithub } from 'simple-icons'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/jetbrains-mono'
+import '../theme.css'
+import Address from '../Address'
+import Stats from '../Stats'
+import Directory from '../Directory'
+const github = 'https://github.com/emilstahl/ipv6'
 ---
-
-<h1>Astro</h1>
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>IPv6-adresse.dk – Hvem har IPv6?</title>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="/"><img src="/Logo.svg" alt="IPv6-adresse.dk" width="189" height="36"/></a>
+    <a href={github}><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>Bidrag på GitHub</a>
+  </div></header>
+  <main>
+    <Address client:load/>
+    <div class="wrap">
+      <Stats client:load/>
+      <Directory client:load/>
+      <section class="contribute">
+        <h2>Mangler der noget på listen?</h2>
+        <p>Siden er et open source-projekt. Hver udbyder er én lille fil på GitHub, og alle kan rette eller tilføje en med en pull request. Husk en kilde.</p>
+        <a class="button" href={github + '/tree/main/data'}>Ret data på GitHub</a>
+        <a href="mailto:ipv6@ipv6-adresse.dk">Eller skriv til ipv6@ipv6-adresse.dk</a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap bar">
+    <div>© 2013 - {new Date().getFullYear()} IPv6-adresse.dk <a href="https://x.com/ipv6dk">@ipv6dk</a> <a href="mailto:ipv6@ipv6-adresse.dk">ipv6@ipv6-adresse.dk</a></div>
+    <div>Et projekt af Emil Stahl <a href="https://github.com/emilstahl">@emilstahl</a></div>
+  </footer>
+</body>
+</html>
