@@ -1,19 +1,25 @@
-.stats-section, .trend-section {
+.stats-section,
+.trend-section {
   color: var(--ink);
   padding-top: 112px;
 }
-.stats-section h2, .trend-section h2 {
+
+.stats-section h2,
+.trend-section h2 {
   font-size: 42px;
   line-height: 1.08;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
 }
-.stats-intro, .trend-intro {
+
+.stats-intro,
+.trend-intro {
   max-width: 620px;
   margin: 12px 0 36px;
   font-size: 18px;
   line-height: 1.55;
   color: var(--muted);
 }
+
 .support-row {
   border-top: 1px solid var(--line);
   padding: 36px 0;
@@ -22,35 +28,124 @@
   gap: 5.25%;
   font-size: 15px;
 }
+
 .support-count {
   display: flex;
   align-items: baseline;
   gap: 8px;
   font-size: 56px;
   font-weight: 700;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
-.support-count span { color: var(--muted); font-size: 20px; letter-spacing: normal }
-.support-row h3 { margin: 10px 0 4px; font-size: 20px; line-height: 1.3; letter-spacing: -.03em }
-.support-row p { color: var(--muted); line-height: 1.55; margin-bottom: 10px }
-.support-row a { font-weight: 600; text-underline-offset: 3px }
-.pins { display: flex; flex-wrap: wrap; align-content: start; gap: 8px 2px }
-.pin, .pin svg { display: block; width: 60px; height: 60px }
-.trend-section { padding-bottom: 112px }
-.stats-chart { display: block; width: 100% }
-.stats-gridline { stroke: var(--line) }
-.stats-axis-label { fill: var(--muted); font-size: 13px }
-.stats-area { fill: var(--chart-fill) }
-.stats-line { fill: none; stroke: var(--chart-stroke); stroke-width: 2.5; stroke-linejoin: round }
-.stats-point { fill: var(--chart-stroke) }
-.stats-end-label { fill: var(--ink); font-size: 20px; font-weight: 700 }
-.stats-chart-mobile { display: none }
+
+.support-count span {
+  color: var(--muted);
+  font-size: 20px;
+  letter-spacing: normal;
+}
+
+.support-row h3 {
+  margin: 10px 0 4px;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.support-row p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.support-row a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 8px 2px;
+}
+
+.pin,
+.pin svg {
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+.trend-section {
+  padding-bottom: 112px;
+}
+
+.stats-chart {
+  display: block;
+  width: 100%;
+}
+
+.stats-gridline {
+  stroke: var(--line);
+}
+
+.stats-axis-label {
+  fill: var(--muted);
+  font-size: 13px;
+}
+
+.stats-area {
+  fill: var(--chart-fill);
+}
+
+.stats-line {
+  fill: none;
+  stroke: var(--chart-stroke);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.stats-point {
+  fill: var(--chart-stroke);
+}
+
+.stats-end-label {
+  fill: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stats-chart-mobile {
+  display: none;
+}
+
 @media (max-width: 850px) {
-  .stats-section, .trend-section { padding-top: 56px }
-  .trend-section { padding-bottom: 56px }
-  .stats-section h2, .trend-section h2 { font-size: 32px }
-  .support-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 }
-  .stats-chart-desktop { display: none }
-  .stats-chart-mobile { display: block }
+  .stats-section,
+  .trend-section {
+    padding-top: 56px;
+  }
+
+  .trend-section {
+    padding-bottom: 56px;
+  }
+
+  .stats-section h2,
+  .trend-section h2 {
+    font-size: 32px;
+  }
+
+  .support-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .stats-chart-desktop {
+    display: none;
+  }
+
+  .stats-chart-mobile {
+    display: block;
+  }
 }

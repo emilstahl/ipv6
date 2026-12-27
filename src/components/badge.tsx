@@ -14,12 +14,32 @@ type Props = {
 
 export default function Badge({ icon: Icon, tone = 'neutral', title, onClick, pressed, children }: Props) {
   const className = `${styles.badge} ${styles[tone]}`;
-  const content = <><Icon size={12} aria-hidden="true" />{children}</>;
-  if (!onClick) return <span className={className} title={title}>{content}</span>;
+  const content = (
+    <>
+      <Icon size={12} aria-hidden="true" />
+      {children}
+    </>
+  );
+  if (!onClick)
+    return (
+      <span className={className} title={title}>
+        {content}
+      </span>
+    );
 
-  return <button type="button" className={className} title={title} aria-pressed={pressed} onClick={(event) => {
-    // Keep the click from also expanding the surrounding table row.
-    event.stopPropagation();
-    onClick();
-  }}>{content}</button>;
+  return (
+    <button
+      type="button"
+      className={className}
+      title={title}
+      aria-pressed={pressed}
+      onClick={(event) => {
+        // Keep the click from also expanding the surrounding table row.
+        event.stopPropagation();
+        onClick();
+      }}
+    >
+      {content}
+    </button>
+  );
 }
