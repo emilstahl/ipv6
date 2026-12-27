@@ -16,12 +16,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
       - run: |
-          npm install --prefix "$RUNNER_TEMP/commitlint" @commitlint/cli@19 @commitlint/config-conventional@19
+          mkdir -p "$RUNNER_TEMP/commitlint"
           cd "$RUNNER_TEMP/commitlint"
+          bun add --ignore-scripts @commitlint/cli@19 @commitlint/config-conventional@19
           echo "module.exports = { extends: ['@commitlint/config-conventional'], defaultIgnores: false }" > commitlint.config.cjs
           cd "$GITHUB_WORKSPACE"
-          "$RUNNER_TEMP/commitlint/node_modules/.bin/commitlint" --config "$RUNNER_TEMP/commitlint/commitlint.config.cjs" --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}"
+          bun "$RUNNER_TEMP/commitlint/node_modules/.bin/commitlint" --config "$RUNNER_TEMP/commitlint/commitlint.config.cjs" --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}"
 
   data:
     runs-on: ubuntu-latest
@@ -30,10 +32,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - run: |
-          npm install --prefix "$RUNNER_TEMP/schema" ajv-cli@5
-          "$RUNNER_TEMP/schema/node_modules/.bin/ajv" validate -s public/schema.json -d 'data/**/*.json' --all-errors
       - uses: oven-sh/setup-bun@v2
+      - run: bunx --bun --package ajv-cli@5 ajv validate -s public/schema.json -d 'data/**/*.json' --all-errors
       - run: bun install --frozen-lockfile --ignore-scripts
       - id: format
         run: |
@@ -95,9 +95,7 @@ jobs:
         with:
           name: site
           path: dist
-      - run: npm install --prefix .github/ci playwright@1.56.1 @axe-core/playwright@4.10.2
-      - run: .github/ci/node_modules/.bin/playwright install --with-deps chromium
-      - run: |
-          python3 -m http.server 8000 --bind 127.0.0.1 --directory dist &
-          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8000/ -o /dev/null
-          node .github/ci/browser.mjs ${{ matrix.check }}
+      - uses: oven-sh/setup-bun@v2
+      - run: bun add --cwd .github/ci --ignore-scripts playwright@1.56.1 @axe-core/playwright@4.10.2
+      - run: bun .github/ci/node_modules/playwright/cli.js install --with-deps chromium
+      - run: bun .github/ci/browser.mjs ${{ matrix.check }}

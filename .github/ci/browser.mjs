@@ -1,13 +1,22 @@
+/* global Bun, URL, Response */
 import assert from 'node:assert/strict';
 import process from 'node:process';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const browser = await chromium.launch();
+const server = Bun.serve({
+  hostname: '127.0.0.1',
+  port: 0,
+  fetch(request) {
+    const { pathname } = new URL(request.url);
+    return new Response(Bun.file(pathname === '/' ? 'dist/index.html' : `dist${pathname}`));
+  },
+});
 try {
   const context = await browser.newContext();
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:8000/');
+  await page.goto(server.url.href);
   await page
     .locator('#udbydere')
     .evaluate(
@@ -30,5 +39,6 @@ try {
     await rows.first().waitFor();
   }
 } finally {
+  server.stop(true);
   await browser.close();
 }
