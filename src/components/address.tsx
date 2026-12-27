@@ -1,23 +1,9 @@
 import AddressBits from './address-bits'
 import styles from './address.module.css'
-import { useEffect, useState } from 'react'
+import useAddress from '../hooks/use-address'
 
 export default function Address() {
-  const [ip, setIp] = useState<string>()
-  useEffect(() => {
-    const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), 8000)
-    fetch('https://api64.ipify.org?format=json', { signal: controller.signal })
-      .then(response => response.json())
-      .then(result => setIp(result.ip || ''))
-      .catch(() => setIp(''))
-      .finally(() => window.clearTimeout(timeout))
-    return () => {
-      window.clearTimeout(timeout)
-      controller.abort()
-    }
-  }, [])
-  const v6 = ip?.includes(':')
+  const { ip, isIPv6 } = useAddress()
   return <section className={styles.hero}>
     <div className={`wrap ${styles.intro}`}>
       <div>
@@ -26,11 +12,11 @@ export default function Address() {
         <div className={styles.check} role="status">
           {ip && (
             <span className={styles['check-icon']} aria-hidden="true">
-              <img src={v6 ? '/ipv6.svg' : '/ipv4.svg'} alt="" />
-              <img src={v6 ? '/tick.svg' : '/cross.svg'} alt="" />
+              <img src={isIPv6 ? '/ipv6.svg' : '/ipv4.svg'} alt="" />
+              <img src={isIPv6 ? '/tick.svg' : '/cross.svg'} alt="" />
             </span>
           )}
-          <div><strong>{ip === undefined ? 'Tjekker din forbindelse…' : !ip ? 'Kunne ikke hente din adresse' : v6 ? 'Du har IPv6-understøttelse' : 'Du har desværre ikke IPv6'}</strong>
+          <div><strong>{ip === undefined ? 'Tjekker din forbindelse…' : !ip ? 'Kunne ikke hente din adresse' : isIPv6 ? 'Du har IPv6-understøttelse' : 'Du har desværre ikke IPv6'}</strong>
           <small title={ip}>{ip}</small></div>
         </div>
         <a className="button" href="#udbydere">Find en udbyder med IPv6</a>

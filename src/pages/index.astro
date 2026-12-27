@@ -3,6 +3,7 @@ import { siGithub } from 'simple-icons'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import '../theme.css'
+import Logo from '../components/logo'
 import Address from '../components/address'
 import Stats from '../components/stats'
 import Directory from '../components/directory'
@@ -18,7 +19,7 @@ const github = 'https://github.com/emilstahl/ipv6'
 </head>
 <body>
   <header><div class="wrap bar">
-    <a href="/"><img src="/logo-enabled.svg" alt="IPv6-adresse.dk" width="189" height="36"/></a>
+    <a href="/"><Logo client:load/></a>
     <a href={github}><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>Bidrag på GitHub</a>
   </div></header>
   <main>
