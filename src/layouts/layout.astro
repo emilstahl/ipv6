@@ -10,7 +10,7 @@ interface Props {
   description?: string;
 }
 const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/(?<=.)\/$/, ''), Astro.site);
 const github = 'https://github.com/emilstahl/ipv6';
 ---
 
@@ -48,7 +48,7 @@ const github = 'https://github.com/emilstahl/ipv6';
         <a href="mailto:ipv6@ipv6-adresse.dk">ipv6@ipv6-adresse.dk</a>
       </div>
       <div>
-        <a href="/bidragydere/">Bidragydere</a>
+        <a href="/bidragydere">Bidragydere</a>
         <span>v{version}</span>
         <span>
           Et projekt af Emil Stahl <a href="https://github.com/emilstahl">@emilstahl</a>
