@@ -70,13 +70,6 @@
   gap: 8px 2px;
 }
 
-.pin,
-.pin svg {
-  display: block;
-  width: 60px;
-  height: 60px;
-}
-
 .trend-section {
   padding-bottom: 112px;
 }
