@@ -1,6 +1,6 @@
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import process from 'node:process';
-import hidden from './hidden-contributors.json';
+import hidden from '../hidden-contributors.json';
 
 export interface Contributor {
   username: string;
