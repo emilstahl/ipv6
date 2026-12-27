@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 function groups(ip: string) {
@@ -30,7 +31,7 @@ export default function Address() {
         <h1>Vi er løbet tør for<br/> IPv4-adresser</h1>
         <p>Derfor er det på tide, at internetudbyderne giver deres kunder den nye version, IPv6. Nogle har allerede gjort det, andre er i gang, og så er der den klassiske ingen tidshorisont.</p>
         <div className="check" role="status">
-          {v6 && <span><img src="/Ellipse2.svg" alt=""/><img src="/Group.svg" alt=""/></span>}
+          {v6 && <Check className="check-icon" size={48} aria-hidden="true" />}
           <div><strong>{ip === undefined ? 'Tjekker din forbindelse…' : !ip ? 'Kunne ikke hente din adresse' : v6 ? 'Du har IPv6-understøttelse' : 'Du bruger IPv4'}</strong>
           <small>{ip}</small></div>
         </div>

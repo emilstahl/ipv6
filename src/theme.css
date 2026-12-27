@@ -30,8 +30,7 @@ h1 { font-size:clamp(44px,4.45vw,64px); line-height:1.02 }
 h2 { font-size:42px; line-height:1.08 }
 .intro p,.contribute p { font-size:18px; line-height:1.55; margin:24px 0; max-width:520px; color:var(--soft) }
 .check { max-width:465px; min-height:114px; padding:20px 39px; gap:39px; border-radius:12px; background:var(--surface); color:var(--ink); font-size:18px }
-.check span { display:grid; place-items:center }
-.check img { grid-area:1/1 }
+.check-icon { flex: none; padding: 8px; border-radius: 50%; background: var(--green) }
 .check small { display:block; font-size:13.5px; color:var(--muted); overflow-wrap:anywhere }
 .button { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:600; text-decoration:none }
 .hero .button { margin-top:24px; background:var(--green); color:var(--ink) }
