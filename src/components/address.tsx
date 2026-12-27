@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import AddressBits from './address-bits';
 import styles from './address.module.css';
+import ConnectionCheck from './connection-check';
 import useAddress from '../hooks/use-address';
 
 export default function Address() {
@@ -17,26 +18,7 @@ export default function Address() {
             Derfor er det på tide, at internetudbyderne giver deres kunder den nye version, IPv6. Nogle har allerede
             gjort det, andre er i gang, og så er der den klassiske ingen tidshorisont.
           </p>
-          <div className={styles.check} role="status">
-            {ip && (
-              <span className={styles['check-icon']} aria-hidden="true">
-                <img src={isIPv6 ? '/ipv6.svg' : '/ipv4.svg'} alt="" />
-                <img src={isIPv6 ? '/tick.svg' : '/cross.svg'} alt="" />
-              </span>
-            )}
-            <div>
-              <strong>
-                {ip === undefined
-                  ? 'Tjekker din forbindelse…'
-                  : !ip
-                    ? 'Kunne ikke hente din adresse'
-                    : isIPv6
-                      ? 'Du har IPv6-understøttelse'
-                      : 'Du har desværre ikke IPv6'}
-              </strong>
-              <small title={ip}>{ip}</small>
-            </div>
-          </div>
+          <ConnectionCheck />
           <a className={styles.findProvider} href="#udbydere">
             <ChevronDown size={18} aria-hidden="true" />
             Find en udbyder med IPv6

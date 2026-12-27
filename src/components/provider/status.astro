@@ -1,0 +1,52 @@
+---
+import type { Support } from '../directory/technologies';
+
+const { support } = Astro.props as { support: Support };
+const label = { ja: 'Ja', nej: 'Nej', delvist: 'Delvist', ukendt: 'Ukendt' }[support];
+---
+
+<span class={`status ${support}`}>
+  {support !== 'ukendt' && <i aria-hidden="true" />}
+  {label}
+</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid currentcolor;
+  }
+
+  .ja {
+    color: var(--success);
+  }
+
+  .ja i {
+    background: currentcolor;
+  }
+
+  .nej {
+    color: var(--negative);
+  }
+
+  .delvist {
+    color: var(--warning);
+  }
+
+  .delvist i {
+    background: linear-gradient(to right, currentcolor 50%, transparent 50%);
+  }
+
+  .ukendt {
+    color: var(--muted);
+  }
+</style>

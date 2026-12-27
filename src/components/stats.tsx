@@ -1,21 +1,9 @@
 import styles from './stats.module.css';
 import Pin, { type PinStatus } from './pin';
+import { providers as allProviders, pathOf, type Provider } from './directory/providers';
 
-type Source = { date?: string };
-type Provider = {
-  name: string;
-  url: string;
-  ipv6: boolean;
-  partial?: boolean;
-  sources?: Source[];
-};
-
-const providers = Object.values(
-  import.meta.glob('../../data/*.json', {
-    eager: true,
-    import: 'default',
-  }) as Record<string, Provider>,
-);
+// Providers without a website have no pin logo to show.
+const providers = allProviders.filter((provider): provider is Provider & { url: string } => Boolean(provider.url));
 
 const order = [
   'www.3.dk',
@@ -69,10 +57,10 @@ const order = [
   'tunenet.dk',
   'ipnordic.dk',
 ];
-const host = (provider: Provider) => new URL(provider.url).hostname;
+const host = (provider: (typeof providers)[number]) => new URL(provider.url).hostname;
 providers.sort((a, b) => order.indexOf(host(a)) - order.indexOf(host(b)));
 
-const groups: { key: PinStatus; title: string; description: string; members: Provider[] }[] = [
+const groups: { key: PinStatus; title: string; description: string; members: typeof providers }[] = [
   {
     key: 'full',
     title: 'Fuld IPv6-understøttelse',
@@ -189,9 +177,9 @@ export default function Stats() {
             <div className={styles.pins}>
               {members.map((provider) => (
                 <a
-                  key={provider.url}
+                  key={provider.slug}
                   className={styles.pin}
-                  href={provider.url}
+                  href={pathOf(provider)}
                   title={provider.name}
                   aria-label={provider.name}
                 >

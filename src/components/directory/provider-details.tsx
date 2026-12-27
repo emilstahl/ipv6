@@ -1,12 +1,6 @@
 import styles from './details.module.css';
 import { ArrowUpRight } from 'lucide-react';
-import { type Provider } from './providers';
-const formatDate = (date?: string) =>
-  date
-    ? new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-        new Date(`${date}T12:00:00`),
-      )
-    : 'Ukendt';
+import { type Provider, formatDate, pathOf, sourceTitle } from './providers';
 export default function ProviderDetails({ provider }: { provider: Provider }) {
   const note = provider.remark;
   return (
@@ -28,7 +22,7 @@ export default function ProviderDetails({ provider }: { provider: Provider }) {
             {provider.assignedprefix || 'Ukendt'}
             <b>Kilder</b>
             {provider.sources?.map((source, index) => {
-              const title = source.name === 'ISP' ? 'Udbyderens website' : source.name || 'Kilde';
+              const title = sourceTitle(source.name);
               return (
                 <div key={index}>
                   {source.url ? (
@@ -43,7 +37,7 @@ export default function ProviderDetails({ provider }: { provider: Provider }) {
                 </div>
               );
             })}
-            {provider.url && <a href={provider.url}>Se siden om udbyderen</a>}
+            <a href={pathOf(provider)}>Se siden om udbyderen</a>
           </div>
         </div>
       </td>

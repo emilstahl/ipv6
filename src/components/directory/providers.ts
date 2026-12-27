@@ -1,5 +1,9 @@
 type Source = { date?: string; name?: string; url?: string };
 export type Provider = {
+  // Derived from the data file name, so the URL survives a provider changing its name.
+  slug: string;
+  file: string;
+  b2b?: boolean;
   name: string;
   url?: string;
   ipv6?: boolean;
@@ -11,9 +15,28 @@ export type Provider = {
   sources?: Source[];
 };
 
-export const providers = Object.values(
-  import.meta.glob<Provider>('../../../data/*.json', { eager: true, import: 'default' }),
-).sort((a, b) => a.name.localeCompare(b.name, 'da'));
+const files = import.meta.glob<Omit<Provider, 'slug' | 'file'>>('../../../data/*.json', {
+  eager: true,
+  import: 'default',
+});
+export const providers: Provider[] = Object.entries(files)
+  .map(([path, data]) => {
+    const file = path.slice(path.lastIndexOf('/') + 1);
+    const slug = file
+      .slice(0, -'.json'.length)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-');
+    return { ...data, slug, file };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, 'da'));
+export const pathOf = (provider: Provider) => `/udbyder/${provider.slug}/`;
+export const formatDate = (date?: string) =>
+  date
+    ? new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', year: 'numeric' }).format(
+        new Date(`${date}T12:00:00`),
+      )
+    : 'Ukendt';
+export const sourceTitle = (name?: string) => (name === 'ISP' ? 'Udbyderens website' : name || 'Kilde');
 export const technologies = [...new Set(providers.flatMap((provider) => provider.technologies ?? []))].sort((a, b) =>
   a.localeCompare(b, 'da'),
 );
