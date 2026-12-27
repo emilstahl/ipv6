@@ -1,8 +1,8 @@
+import styles from './directory.module.css'
 import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import { NuqsAdapter } from 'nuqs/adapters/react';
-import './Directory.css';
 
 type Source = { date?: string; name?: string; url?: string };
 type Provider = {
@@ -17,11 +17,16 @@ type Provider = {
 };
 
 const providers = Object.values(
-  import.meta.glob<Provider>('../data/*.json', { eager: true, import: 'default' }),
+  import.meta.glob<Provider>('../../data/*.json', { eager: true, import: 'default' }),
 ).sort((a, b) => a.name.localeCompare(b.name, 'da'));
 const technologies = [...new Set(providers.flatMap((provider) => provider.technologies ?? []))].sort((a, b) => a.localeCompare(b, 'da'));
 const formatDate = (date?: string) => date ? new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${date}T12:00:00`)) : 'Ukendt';
 const statusOf = (provider: Provider) => provider.ipv6 ? (provider.partial ? 'Delvis' : 'Ja') : 'Nej';
+
+function statusClass(provider: Provider) {
+  const modifier = styles['directory__status--' + statusOf(provider).toLocaleLowerCase('da')]
+  return [styles.directory__status, modifier].filter(Boolean).join(' ')
+}
 
 function DirectoryList() {
   const [query, setQuery] = useQueryState('q', { defaultValue: '', clearOnDefault: true });
@@ -60,20 +65,20 @@ function DirectoryList() {
     return <Icon size={14} aria-hidden="true" />;
   };
 
-  return <section className="directory" id="udbydere" aria-labelledby="directory-title">
+  return <section className={styles.directory} id="udbydere" aria-labelledby="directory-title">
     <h2 id="directory-title">Alle udbydere</h2>
-    <div className="directory__filters">
-      <label className="directory__search">
+    <div className={styles.directory__filters}>
+      <label className={styles.directory__search}>
         <span>Søg</span>
         <input value={query} onChange={(event) => { setQuery(event.target.value || null); setShowAll(false); }} placeholder="Udbyder, kommentar eller kilde" />
       </label>
-      <fieldset className="directory__status-filter">
+      <fieldset className={styles['directory__status-filter']}>
         <legend>IPv6-understøttelse</legend>
-        <div className="directory__segments">
-          {[['all', 'Alle', providers.length], ['full', 'Fuld', fullCount], ['partial', 'Delvis', partialCount], ['none', 'Ingen', noneCount]].map(([key, label, count]) => <button key={key} type="button" className={status === key ? 'is-active' : ''} aria-pressed={status === key} onClick={() => { setStatus(key as string); setShowAll(false); }}><span>{label}</span><small>{count}</small></button>)}
+        <div className={styles.directory__segments}>
+          {[['all', 'Alle', providers.length], ['full', 'Fuld', fullCount], ['partial', 'Delvis', partialCount], ['none', 'Ingen', noneCount]].map(([key, label, count]) => <button key={key} type="button" className={status === key ? styles['is-active'] : ''} aria-pressed={status === key} onClick={() => { setStatus(key as string); setShowAll(false); }}><span>{label}</span><small>{count}</small></button>)}
         </div>
       </fieldset>
-      <label className="directory__technology">
+      <label className={styles.directory__technology}>
         <span>Teknologi</span>
         <select value={technology} onChange={(event) => { setTechnology(event.target.value); setShowAll(false); }}>
           <option value="all">Alle teknologier</option>
@@ -81,10 +86,10 @@ function DirectoryList() {
         </select>
       </label>
     </div>
-    <p className="directory__result-count">Viser {visible.length} af {filtered.length} udbydere</p>
+    <p className={styles['directory__result-count']}>Viser {visible.length} af {filtered.length} udbydere</p>
 
-    <div className="directory__table-wrap">
-      <table className="directory__table">
+    <div className={styles['directory__table-wrap']}>
+      <table className={styles.directory__table}>
         <thead><tr>
           <th><button onClick={() => setSortKey('name')}>Udbyder {sortMark('name')}</button></th>
           <th>IPv6</th>
@@ -96,26 +101,26 @@ function DirectoryList() {
         <tbody>{visible.map((provider) => {
           const source = provider.sources?.[0];
           return <tr key={provider.name}>
-            <th scope="row"><span className="directory__provider-name">{provider.name}</span></th>
-            <td><span className={`directory__status directory__status--${statusOf(provider).toLocaleLowerCase('da')}`}><i />{statusOf(provider)}</span></td>
-            <td className="directory__soft">{provider.assignedprefix || 'Ukendt'}</td>
+            <th scope="row"><span className={styles['directory__provider-name']}>{provider.name}</span></th>
+            <td><span className={statusClass(provider)}><i />{statusOf(provider)}</span></td>
+            <td className={styles.directory__soft}>{provider.assignedprefix || 'Ukendt'}</td>
             <td>{(provider.technologies ?? []).map((item) => item[0].toLocaleUpperCase('da') + item.slice(1)).join(', ') || 'Ukendt'}</td>
-            <td className="directory__comment"><span>{provider.comment || 'Ingen kommentar.'}</span>{source && <span className="directory__source">{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name || 'Kilde'} <ArrowUpRight size={14} aria-hidden="true" /></a> : source.name}{source.date && ` · ${formatDate(source.date)}`}</span>}</td>
-            <td className="directory__date">{formatDate(source?.date)}</td>
+            <td className={styles.directory__comment}><span>{provider.comment || 'Ingen kommentar.'}</span>{source && <span className={styles.directory__source}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name || 'Kilde'} <ArrowUpRight size={14} aria-hidden="true" /></a> : source.name}{source.date && ` · ${formatDate(source.date)}`}</span>}</td>
+            <td className={styles.directory__date}>{formatDate(source?.date)}</td>
           </tr>;
         })}</tbody>
       </table>
     </div>
-    <div className="directory__mobile-list">{visible.map((provider) => {
+    <div className={styles['directory__mobile-list']}>{visible.map((provider) => {
       const source = provider.sources?.[0];
-      return <article className="directory__mobile-card" key={provider.name}>
-        <div className="directory__mobile-card-head"><h3>{provider.name}</h3><span className={`directory__status directory__status--${statusOf(provider).toLocaleLowerCase('da')}`}><i />{statusOf(provider)}</span></div>
+      return <article className={styles['directory__mobile-card']} key={provider.name}>
+        <div className={styles['directory__mobile-card-head']}><h3>{provider.name}</h3><span className={statusClass(provider)}><i />{statusOf(provider)}</span></div>
         <dl><div><dt>Præfiks</dt><dd>{provider.assignedprefix || 'Ukendt'}</dd></div><div><dt>Teknologi</dt><dd>{(provider.technologies ?? []).map((item) => item[0].toLocaleUpperCase('da') + item.slice(1)).join(', ') || 'Ukendt'}</dd></div></dl>
         <p>{provider.comment || 'Ingen kommentar.'}</p>
-        {source && <div className="directory__source">{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name || 'Kilde'} <ArrowUpRight size={14} aria-hidden="true" /></a> : source.name}{source.date && ` · ${formatDate(source.date)}`}</div>}
+        {source && <div className={styles.directory__source}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name || 'Kilde'} <ArrowUpRight size={14} aria-hidden="true" /></a> : source.name}{source.date && ` · ${formatDate(source.date)}`}</div>}
       </article>;
     })}</div>
-    {filtered.length > 12 && <button className="directory__more" onClick={() => setShowAll(!showAll)}>{showAll ? 'Vis færre udbydere' : 'Vis alle udbydere'}</button>}
+    {filtered.length > 12 && <button className={styles.directory__more} onClick={() => setShowAll(!showAll)}>{showAll ? 'Vis færre udbydere' : 'Vis alle udbydere'}</button>}
   </section>;
 }
 

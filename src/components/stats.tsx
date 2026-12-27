@@ -1,4 +1,4 @@
-import './Stats.css';
+import styles from './stats.module.css'
 
 type Source = { date?: string };
 type Provider = {
@@ -10,7 +10,7 @@ type Provider = {
 };
 
 const providers = Object.values(
-  import.meta.glob('../data/*.json', {
+  import.meta.glob('../../data/*.json', {
     eager: true,
     import: 'default',
   }) as Record<string, Provider>,
@@ -53,12 +53,12 @@ const currentYear = new Date().getFullYear()
 
 function Pin({ provider, partial }: { provider: Provider; partial: boolean }) {
   const domain = host(provider)
-  return <a className="pin" href={provider.url} title={provider.name} aria-label={provider.name}>
+  return <a className={styles.pin} href={provider.url} title={provider.name} aria-label={provider.name}>
     {partial ? <>
-      <img className="pin-base" src="/pins/Resten.svg" alt="" />
+      <img className={styles['pin-base']} src="/pins/Resten.svg" alt="" />
       <span><img src="/pins/www.3.dk.svg" alt="" /></span>
-      <img className="pin-disc" src="/pins/Plade.svg" alt="" />
-      <img className="pin-logo" src={`/pins/${domain}.png`} alt="" />
+      <img className={styles['pin-disc']} src="/pins/Plade.svg" alt="" />
+      <img className={styles['pin-logo']} src={`/pins/${domain}.png`} alt="" />
     </> : <img src={`/pins/${domain}.svg`} alt="" />}
   </a>
 }
@@ -86,57 +86,51 @@ function TrendChart({ mobile = false }: { mobile?: boolean }) {
   const yearX = (year: number) => left + ((year - firstKnownYear) / Math.max(1, currentYear + 1 - firstKnownYear)) * plotWidth;
 
   return (
-    <div className="stats-chart-wrap">
-      <svg className={`stats-chart${mobile ? ' stats-chart-mobile' : ' stats-chart-desktop'}`} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Antal udbydere med IPv6 er vokset til ${supported}`}>
-        {gridValues.map((value) => (
-          <g key={value}>
-            <line x1={left} x2={width - right} y1={y(value)} y2={y(value)} className="stats-gridline" />
-            <text x="0" y={y(value) + 5} className="stats-axis-label">{value}</text>
-          </g>
-        ))}
-        <line x1={left} x2={width - right} y1={y(0)} y2={y(0)} className="stats-gridline" />
-        <path d={area} className="stats-area" />
-        <path d={line} className="stats-line" />
-        <circle cx={x(end)} cy={y(supported)} r="5" className="stats-point" />
-        <text x={width - right + 8} y={y(supported) + 5} className="stats-end-label">{supported}</text>
-        {yearMarks.map((year) => (
-          <text key={year} x={yearX(year)} y={height - 5} textAnchor="middle" className="stats-axis-label">{year}</text>
-        ))}
-      </svg>
-    </div>
+    <svg className={`${styles['stats-chart']} ${styles[mobile ? 'stats-chart-mobile' : 'stats-chart-desktop']}`} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Antal udbydere med IPv6 er vokset til ${supported}`}>
+      {gridValues.map((value) => (
+        <g key={value}>
+          <line x1={left} x2={width - right} y1={y(value)} y2={y(value)} className={styles['stats-gridline']} />
+          <text x="0" y={y(value) + 5} className={styles['stats-axis-label']}>{value}</text>
+        </g>
+      ))}
+      <line x1={left} x2={width - right} y1={y(0)} y2={y(0)} className={styles['stats-gridline']} />
+      <path d={area} className={styles['stats-area']} />
+      <path d={line} className={styles['stats-line']} />
+      <circle cx={x(end)} cy={y(supported)} r="5" className={styles['stats-point']} />
+      <text x={width - right + 8} y={y(supported) + 5} className={styles['stats-end-label']}>{supported}</text>
+      {yearMarks.map((year) => (
+        <text key={year} x={yearX(year)} y={height - 5} textAnchor="middle" className={styles['stats-axis-label']}>{year}</text>
+      ))}
+    </svg>
   );
 }
 
 export default function Stats() {
   return (
     <>
-      <section className="stats-section" aria-labelledby="stats-heading">
-        <div className="stats-inner">
-          <h2 id="stats-heading">Hvem har IPv6?</h2>
-          <p className="stats-intro">Der er {providers.length} danske internetudbydere på listen. {groups[0].members.length} af dem har fuld understøttelse, og {groups[2].members.length} har slet ingen.</p>
-          {groups.map(({ key, title, description, members }) => (
-            <article key={key} className="support-row">
-              <div>
-                <div className="support-count">{members.length}<span>{Math.round(members.length / providers.length * 100)}%</span></div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <a href={`?ipv6=${key}#udbydere`}>Vis de {members.length} i listen</a>
-              </div>
-              <div className="pins">
-                {members.map(provider => <Pin key={provider.url} provider={provider} partial={key === 'partial'} />)}
-              </div>
-            </article>
-          ))}
-        </div>
+      <section className={styles['stats-section']} aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Hvem har IPv6?</h2>
+        <p className={styles['stats-intro']}>Der er {providers.length} danske internetudbydere på listen. {groups[0].members.length} af dem har fuld understøttelse, og {groups[2].members.length} har slet ingen.</p>
+        {groups.map(({ key, title, description, members }) => (
+          <article key={key} className={styles['support-row']}>
+            <div>
+              <div className={styles['support-count']}>{members.length}<span>{Math.round(members.length / providers.length * 100)}%</span></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <a href={`?ipv6=${key}#udbydere`}>Vis de {members.length} i listen</a>
+            </div>
+            <div className={styles.pins}>
+              {members.map(provider => <Pin key={provider.url} provider={provider} partial={key === 'partial'} />)}
+            </div>
+          </article>
+        ))}
       </section>
 
-      <section className="trend-section" aria-labelledby="trend-heading">
-        <div className="trend-inner">
-          <h2 id="trend-heading">Udviklingen over tid</h2>
-          <p className="trend-intro">Antal udbydere på listen med fuld eller delvis IPv6-understøttelse, baseret på den ældste registrerede kilde pr. udbyder.</p>
-          <TrendChart />
-          <TrendChart mobile />
-        </div>
+      <section className={styles['trend-section']} aria-labelledby="trend-heading">
+        <h2 id="trend-heading">Udviklingen over tid</h2>
+        <p className={styles['trend-intro']}>Antal udbydere på listen med fuld eller delvis IPv6-understøttelse, baseret på den ældste registrerede kilde pr. udbyder.</p>
+        <TrendChart />
+        <TrendChart mobile />
       </section>
     </>
   );
