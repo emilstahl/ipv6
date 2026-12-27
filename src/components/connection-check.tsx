@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react';
 import { Fragment } from 'react';
 import useAddress, { type Lookup, type Status } from '../hooks/use-address';
 import styles from './connection-check.module.css';
@@ -14,11 +15,12 @@ function network({ as_name, asn, country_code }: Lookup) {
 }
 
 export default function ConnectionCheck({ compact = false }: { compact?: boolean }) {
-  const { status, ipv4, ipv6, ipv4Pending } = useAddress();
+  const { status, ipv4, ipv6, ipv4Pending, refresh } = useAddress();
   const pending = status === 'pending';
   const main = ipv6 ?? ipv4;
+  const busy = pending || ipv4Pending;
   return (
-    <div className={compact ? `${styles.check} ${styles.compact}` : styles.check} role="status">
+    <div className={compact ? `${styles.check} ${styles.compact}` : styles.check}>
       {pending ? (
         <span className={`skeleton ${styles.icon}`} aria-hidden="true" />
       ) : (
@@ -29,7 +31,7 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
           </span>
         )
       )}
-      <div className={styles.body}>
+      <div className={styles.body} role="status">
         {pending ? (
           <>
             <span className={styles.hidden}>Tjekker din forbindelse…</span>
@@ -72,6 +74,17 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
           <small>{pending || !main ? <span className="skeleton" style={{ width: '16em' }} /> : network(main)}</small>
         )}
       </div>
+      {/* aria-disabled rather than disabled, so the button keeps focus while looking up. */}
+      <button
+        type="button"
+        className={styles.refresh}
+        onClick={busy ? undefined : refresh}
+        aria-disabled={busy}
+        aria-label="Tjek forbindelsen igen"
+        title="Tjek igen"
+      >
+        <RotateCw size={16} aria-hidden="true" />
+      </button>
     </div>
   );
 }
