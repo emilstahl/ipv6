@@ -20,7 +20,7 @@ export const GET: APIRoute = ({ site }) => {
     `<url><loc>${new URL(path, site)}</loc>${date && `<lastmod>${date}</lastmod>`}</url>`;
   const urls = [
     entry('/'),
-    entry('/bidragydere/'),
+    entry('/bidragydere'),
     ...providers.map((provider) => entry(pathOf(provider), dateOf(provider.file))),
   ];
   return new Response(

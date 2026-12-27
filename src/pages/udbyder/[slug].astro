@@ -2,7 +2,7 @@
 import Layout from '../../layouts/layout.astro';
 import ConnectionCheck from '../../components/connection-check';
 import Pin from '../../components/pin';
-import { formatDate, providers, type Provider } from '../../utils/providers';
+import { formatDate, pathOf, providers, type Provider } from '../../utils/providers';
 import { labels, sortTechnologies, supportOn } from '../../utils/technologies';
 import { ageOf, alternatives, lastReported, pageText } from '../../utils/provider-content';
 import ProviderList from '../../components/provider/provider-list.astro';
@@ -26,7 +26,7 @@ const breadcrumbs = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Alle udbydere', item: new URL('/', Astro.site).href },
-    { '@type': 'ListItem', position: 2, name, item: new URL(Astro.url.pathname, Astro.site).href },
+    { '@type': 'ListItem', position: 2, name, item: new URL(pathOf(provider), Astro.site).href },
   ],
 };
 ---

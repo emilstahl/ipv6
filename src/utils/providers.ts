@@ -29,7 +29,7 @@ export const providers: Provider[] = Object.entries(files)
     return { ...data, slug, file };
   })
   .sort((a, b) => a.name.localeCompare(b.name, 'da'));
-export const pathOf = (provider: Provider) => `/udbyder/${provider.slug}/`;
+export const pathOf = (provider: Provider) => `/udbyder/${provider.slug}`;
 export const formatDate = (date?: string) =>
   date
     ? new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', year: 'numeric' }).format(
