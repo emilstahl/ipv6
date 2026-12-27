@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
     "name": "Starlink",
     "url": "https://starlink.com",
     "ipv6": true,

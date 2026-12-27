@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Vios (AFAA)",
   "url": "https://vios.dk",
   "ipv6": true,

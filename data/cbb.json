@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "CBB Mobil",
   "url": "https://www.cbb.dk",
   "ipv6": false,

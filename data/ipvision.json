@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Dstny (tidl. ipvision)",
   "url": "https://dstny.dk",
   "ipv6": true,

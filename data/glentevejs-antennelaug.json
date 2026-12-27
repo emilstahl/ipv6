@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Glentevejs Antennelaug",
   "url": "https://www.glenten.dk",
   "ipv6": false,

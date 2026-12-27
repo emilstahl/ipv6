@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Tune Kabelnet",
   "url": "https://tunenet.dk",
   "ipv6": false,

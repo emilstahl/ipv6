@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Fastspeed",
   "url": "https://fastspeed.dk",
   "ipv6": true,

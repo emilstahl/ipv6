@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Flexii",
   "url": "https://www.flexii.dk",
   "ipv6": true,

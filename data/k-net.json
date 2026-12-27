@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "K-Net",
   "url": "https://k-net.dk",
   "ipv6": true,

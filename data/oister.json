@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "OiSTER",
   "url": "https://www.oister.dk",
   "ipv6": true,

@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "AURA",
   "url": "https://www.aura.dk",
   "ipv6": false,

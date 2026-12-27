@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Skywire",
   "url": "https://skywire.dk",
   "ipv6": false,

@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Sentia",
   "url": "https://sentia.com/dk/",
   "ipv6": true,

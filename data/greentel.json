@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Greentel",
   "url": "https://www.greentel.dk",
   "ipv6": false,
