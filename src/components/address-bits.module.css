@@ -1,4 +1,4 @@
-.heading { display:flex; align-items:center; justify-content:space-between; color:var(--surface); font-weight:600; gap:10px }
+.heading { display:flex; align-items:center; justify-content:space-between; color:white; font-weight:600; gap:10px }
 .matrix { container-type:inline-size; margin:19px 0 25px }
 .rows { display:grid; gap:9px; max-width:470px }
 .row { display:grid; grid-template-columns:56px 1fr 1fr; column-gap:14px; align-items:center }

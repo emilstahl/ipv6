@@ -1,6 +1,4 @@
 .stats-section, .trend-section {
-  --chart-stroke: #108949;
-  --chart-fill: #d6efe5;
   color: var(--ink);
   padding-top: 112px;
 }
