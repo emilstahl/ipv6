@@ -1,0 +1,160 @@
+---
+import Logo from './logo';
+import { version } from '../../package.json';
+
+// 16 characters are 128 bits, exactly one IPv6 address.
+const name = 'ipv6-adresse.dk.';
+const groups = Array.from({ length: 8 }, (_, group) => {
+  const bytes = [...name.slice(group * 2, group * 2 + 2)].map((char) => char.charCodeAt(0));
+  return {
+    hex: bytes.map((byte) => byte.toString(16).padStart(2, '0')).join(''),
+    bits: bytes.map((byte) => [...byte.toString(2).padStart(8, '0')]),
+  };
+});
+---
+
+<footer>
+  <div class="wrap">
+    <figure>
+      <div class="address" aria-hidden="true">
+        {groups.map(({ hex, bits }) => (
+          <div class="group">
+            {bits.map((byte) => (
+              <div class="byte">
+                {byte.map((bit) => (
+                  <i class:list={{ one: bit === '1' }} />
+                ))}
+              </div>
+            ))}
+            <code>{hex}</code>
+          </div>
+        ))}
+      </div>
+      <figcaption>”{name}” er 16 tegn – 128 bit, præcis én IPv6-adresse.</figcaption>
+    </figure>
+
+    <div class="row">
+      <a class="logo" href="/">
+        <Logo client:visible />
+      </a>
+      <nav aria-label="Sidefod">
+        <a href="/bidragydere">Bidragydere</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+
+    <div class="row meta">
+      <span>
+        © 2013–{new Date().getFullYear()} IPv6-adresse.dk · v{version}
+      </span>
+      <div class="contact">
+        <a href="https://x.com/ipv6dk">@ipv6dk</a>
+        <a href="mailto:ipv6@ipv6-adresse.dk">ipv6@ipv6-adresse.dk</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: 48px 32px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+
+  figure {
+    margin: 0 0 40px;
+  }
+
+  .address {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+
+  .group {
+    display: grid;
+    gap: 5px;
+    max-width: 112px;
+  }
+
+  .byte {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+
+  i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .one {
+    background: var(--chart-stroke);
+  }
+
+  code,
+  figcaption {
+    color: var(--muted);
+  }
+
+  figcaption {
+    margin-top: 16px;
+    font-size: 13px;
+  }
+
+  .row,
+  nav,
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .row {
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+  }
+
+  nav {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  a {
+    text-decoration: none;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .meta {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 850px) {
+    footer {
+      padding-block: 32px 24px;
+    }
+
+    .address {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px 16px;
+    }
+
+    .byte {
+      gap: 3px;
+    }
+  }
+</style>
