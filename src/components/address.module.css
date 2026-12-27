@@ -1,5 +1,5 @@
-.intro,.bits > div:first-child,.check { display:flex; align-items:center }
-.intro,.bits > div:first-child { justify-content:space-between }
+.intro,.check { display:flex; align-items:center }
+.intro { justify-content:space-between }
 .hero { background:var(--ink); color:var(--surface) }
 .intro { padding-block:88px; gap:5% }
 .intro p { font-size:18px; line-height:1.55; margin:24px 0; max-width:520px; color:var(--soft) }
@@ -8,18 +8,10 @@
 .check small { display:block; font-size:13.5px; color:var(--muted); overflow-wrap:anywhere }
 .hero :global(.button) { margin-top:24px; background:var(--green); color:var(--ink) }
 .bits { width:min(480px,42%); font-size:15px; color:var(--soft) }
-.bits > div:first-child { color:var(--surface); font-weight:600; gap:10px }
-.matrix { margin:10px 0 16px; display:grid; gap:7px; min-height:193px; align-content:start }
-.matrix div { display:flex; align-items:center; gap:1.45% }
-.matrix code { width:12% }
-.matrix i { width:3.75%; aspect-ratio:1; border-radius:50%; background:var(--zero) }
-.matrix i:nth-child(10) { margin-left:1.45% }
-.matrix .one { background:var(--green) }
 .bits a { display:block; margin-top:10px }
 @media(max-width:850px) {
   .intro { flex-direction:column; align-items:flex-start; gap:24px }
   .intro { padding-block:48px }
   .bits { width:100%; max-width:480px }
-  .matrix { min-height:0 }
   .check { padding:18px; gap:16px; font-size:16px }
 }
