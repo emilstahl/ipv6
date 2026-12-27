@@ -6,11 +6,5 @@
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
-  },
-  "routes": [
-    {
-      "pattern": "ipv6-adresse.dk",
-      "custom_domain": true
-    }
-  ]
+  }
 }
