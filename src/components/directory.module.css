@@ -19,7 +19,7 @@
 .directory__table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:15px }
 .directory__table thead button, .name { display:flex; align-items:center; gap:4px; background:none; color:inherit; font:inherit; border:0; padding:0; cursor:pointer; text-align:left }
 .directory__table th, .directory__table td { text-align:left; padding:0 10px; height:56px; font-weight:400 }
-.directory__table thead th { height:40px; font-size:14px; font-weight:600; border-bottom:1px solid #abb5c7 }
+.directory__table thead th { height:40px; font-size:14px; font-weight:600; border-bottom:1px solid var(--control) }
 .directory__table th:first-child { width:24.6%; padding-left:16px }
 .directory__table th:nth-child(2) { width:7.9% }
 .directory__table th:nth-child(3) { width:25% }
@@ -36,13 +36,13 @@
 .open .name > svg { transform:rotate(180deg) }
 .open, .open + tr, .row:hover { background:var(--surface) }
 .directory__table small { color:var(--muted); font-size:13px; font-weight:400 }
-.directory__table strong, .directory__status--delvis { color:#915d00; font-weight:600 }
+.directory__table strong, .directory__status--delvis { color:var(--warning); font-weight:600 }
 .directory__status { display:flex; align-items:center; gap:8px; font-weight:600 }
 .directory__status i { width:12px; height:12px; border-radius:50%; border:2px solid currentColor; background:currentColor }
-.directory__status--nej, .nej { color:#d90049 }
+.directory__status--nej, .nej { color:var(--negative) }
 .directory__status--nej i { background:none }
 .directory__status--delvis i { background:linear-gradient(to right,currentColor 50%,transparent 50%) }
-.directory__status--ja, .ja { color:#00763d }
+.directory__status--ja, .ja { color:var(--success) }
 .comment, .ukendt { color:var(--muted) }
 .comment { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .directory__table td:last-child { padding-right:40px }
@@ -74,4 +74,8 @@
   .directory__table td:last-child { text-align:right }
   .directory__table .open + tr { display:block; padding:12px }
   .details { grid-template-columns:1fr; gap:16px }
+}
+
+@media (prefers-color-scheme: dark) {
+  .directory__table img { background:white; padding:2px }
 }

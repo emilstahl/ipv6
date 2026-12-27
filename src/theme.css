@@ -1,4 +1,12 @@
 :root {
+  color-scheme: light dark;
+  --hero: #0e1d3b;
+  --success: #00763d;
+  --warning: #915d00;
+  --negative: #d90049;
+  --warning-bg: #fff0ce;
+  --chart-stroke: #108949;
+  --chart-fill: #d6efe5;
   --ink: #0e1d3b;
   --muted: #545f78;
   --border: #dce0e8;
@@ -14,6 +22,24 @@
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edf2ff;
+    --muted: #b6c2da;
+    --border: #354562;
+    --line: #354562;
+    --surface: #192945;
+    --paper: #091326;
+    --control: #7587a6;
+    --success: #59e89e;
+    --warning: #ffce75;
+    --negative: #ff829f;
+    --warning-bg: #473619;
+    --chart-stroke: #59e89e;
+    --chart-fill: #154036;
+  }
+  header img { background:white; padding:2px; border-radius:4px; object-fit:contain }
 }
 * { box-sizing: border-box }
 body,h1,h2,p { margin: 0 }
