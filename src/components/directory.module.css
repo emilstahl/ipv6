@@ -44,7 +44,7 @@
 .comment, .ukendt { color:var(--muted) }
 .comment { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .directory__table td:last-child { padding-right:40px }
-.directory__table td:last-child > span { margin-left:8px }
+.directory__table td:last-child > span { margin-left:4px }
 .directory__table td:has(.details) { padding:4px 48px 26px }
 .details { display:grid; grid-template-columns:52% 1fr; gap:6%; overflow-wrap:anywhere }
 .details b, .details a { font-size:14px; font-weight:600 }
