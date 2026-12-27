@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../theme.css';
 import Logo from '../components/logo';
+import ConsentDialog from '../components/consent-dialog';
 import Footer from '../components/footer.astro';
 
 interface Props {
@@ -76,5 +77,6 @@ const github = 'https://github.com/emilstahl/ipv6';
       <slot />
     </main>
     <Footer />
+    <ConsentDialog client:load />
   </body>
 </html>
