@@ -1,5 +1,5 @@
 import styles from './directory.module.css'
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, Cable, Check, ChevronDown, CircleDot, CircleQuestionMark, Clock, Phone, RadioTower, Satellite, Smartphone, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, Cable, Check, ChevronDown, CircleDot, CircleQuestionMark, Clock, Info, Phone, RadioTower, Satellite, Smartphone, X } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
 import { parseAsBoolean, parseAsStringLiteral, useQueryState } from 'nuqs';
 import { NuqsAdapter } from 'nuqs/adapters/react';
@@ -32,6 +32,11 @@ const labels: Record<string, string> = {
 const icons = {
   fiber: Cable, coax: CircleDot, mobile: Smartphone, xdsl: Phone, fwa: RadioTower, satellite: Satellite
 };
+// Caveats to a provider's partial support.
+const notes: Record<string, string> = {
+  DanskNet: 'Kun erhverv', EWII: 'Nye kunder', Fiberby: 'På forespørgsel',
+  'K-Net': 'Under test', Sentia: 'Udvalgte pakker'
+};
 // Badges are listed in this order for every provider.
 const technologyOrder = Object.keys(labels);
 const statusIcons = { ja: Check, nej: X, ukendt: CircleQuestionMark };
@@ -40,14 +45,9 @@ const businessProviders = ['Dstny (tidl. ipvision)', 'Flexfone', 'GlobalConnect'
 type TechnologyProps = { provider: Provider; selected: string; onSelect: (technology: string) => void };
 
 function Technology({ provider, selected, onSelect }: TechnologyProps) {
-  const hints: Record<string, string> = {
-    DanskNet: 'kun erhverv', EWII: 'nye kunder', Fiberby: 'på forespørgsel',
-    'K-Net': 'under test', Sentia: 'udvalgte pakker'
-  };
-  const hint = hints[provider.name];
   const sorted = [...provider.technologies ?? []].sort((a, b) => technologyOrder.indexOf(a) - technologyOrder.indexOf(b));
   return <div className={styles.technologies}>{sorted.map((item) => {
-    const status = provider.partial && !hint ? technologyStatus(provider.name, item) : null;
+    const status = provider.partial && !notes[provider.name] ? technologyStatus(provider.name, item) : null;
     const label = labels[item] ?? item;
     const active = selected === item;
     const StatusIcon = status && statusIcons[status];
@@ -56,7 +56,7 @@ function Technology({ provider, selected, onSelect }: TechnologyProps) {
       {label}
       {status && StatusIcon && <StatusIcon className={styles[status]} size={12} role="img" aria-label={`IPv6: ${status}`} />}
     </Badge>;
-  })}{hint && <small className={styles.hint}>{hint.charAt(0).toUpperCase() + hint.slice(1)}</small>}</div>;
+  })}</div>;
 }
 
 function technologyStatus(name: string, item: string): keyof typeof statusIcons {
@@ -149,6 +149,7 @@ function DirectoryList() {
           const open = expanded === provider;
           const logo = provider.url && logoFor(provider.url);
           const business = businessProviders.includes(provider.name);
+          const note = notes[provider.name];
           return <Fragment key={provider.name}>
             <tr className={open ? styles.open : styles.row} onClick={() => setExpanded(open ? null : provider)}>
               <th scope="row"><div className={styles.provider}><button className={styles.name} aria-expanded={open}>
@@ -161,7 +162,9 @@ function DirectoryList() {
               {business && <Badge icon={BriefcaseBusiness} pressed={businessOnly}
                 title={businessOnly ? 'Vis alle udbydere' : 'Vis kun erhverv'} onClick={() => setBusinessOnly(!businessOnly)}>Erhverv</Badge>}
               </div></th>
-              <td><span className={statusClass(provider)}><i />{statusOf(provider)}</span></td>
+              <td><span className={statusClass(provider)} title={note}><i />{statusOf(provider)}
+                {note && <Info size={14} role="img" aria-label={note} />}
+              </span></td>
               <td><Technology provider={provider} selected={technology} onSelect={setTechnology} /></td>
               <td className={styles.comment}>{!open && provider.comment}</td>
               <td>{date ? new Date(date).toLocaleDateString('da-DK', { month: 'short', year: 'numeric' }) : 'Ukendt'}
@@ -170,7 +173,10 @@ function DirectoryList() {
             </tr>
             {open && <tr><td colSpan={5}>
               <div className={styles.details}>
-                <p>{provider.comment || 'Ingen kommentar.'}</p>
+                <div>
+                  {note && <><b>Bemærk</b><p>{note}</p></>}
+                  <b>Kommentar</b><p>{provider.comment || 'Ingen kommentar.'}</p>
+                </div>
                 <div>
                   <b>Præfiks</b>{provider.assignedprefix || 'Ukendt'}
                   <b>Kilder</b>
