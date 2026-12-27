@@ -1,6 +1,5 @@
 import AddressBits from './address-bits'
 import styles from './address.module.css'
-import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 export default function Address() {
@@ -25,9 +24,14 @@ export default function Address() {
         <h1>Vi er løbet tør for<br/> IPv4-adresser</h1>
         <p>Derfor er det på tide, at internetudbyderne giver deres kunder den nye version, IPv6. Nogle har allerede gjort det, andre er i gang, og så er der den klassiske ingen tidshorisont.</p>
         <div className={styles.check} role="status">
-          {v6 && <Check className={styles['check-icon']} size={48} aria-hidden="true" />}
-          <div><strong>{ip === undefined ? 'Tjekker din forbindelse…' : !ip ? 'Kunne ikke hente din adresse' : v6 ? 'Du har IPv6-understøttelse' : 'Du bruger IPv4'}</strong>
-          <small>{ip}</small></div>
+          {ip && (
+            <span className={styles['check-icon']} aria-hidden="true">
+              <img src={v6 ? '/ipv6.svg' : '/ipv4.svg'} alt="" />
+              <img src={v6 ? '/tick.svg' : '/cross.svg'} alt="" />
+            </span>
+          )}
+          <div><strong>{ip === undefined ? 'Tjekker din forbindelse…' : !ip ? 'Kunne ikke hente din adresse' : v6 ? 'Du har IPv6-understøttelse' : 'Du har desværre ikke IPv6'}</strong>
+          <small title={ip}>{ip}</small></div>
         </div>
         <a className="button" href="#udbydere">Find en udbyder med IPv6</a>
       </div>
