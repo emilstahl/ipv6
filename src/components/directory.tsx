@@ -1,7 +1,7 @@
 import styles from './directory.module.css'
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, ChevronDown, Clock } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, Cable, ChevronDown, CircleDot, Clock, Phone, RadioTower, Satellite, Smartphone, X } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { parseAsBoolean, parseAsStringLiteral, useQueryState } from 'nuqs';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import { logoFor } from './logos';
 import Badge from './badge';
@@ -29,19 +29,29 @@ const rank = (provider: Provider) => provider.partial ? 1 : provider.ipv6 ? 0 : 
 const labels: Record<string, string> = {
   fiber: 'Fiber', coax: 'Coax', mobile: 'Mobil', xdsl: 'xDSL', fwa: 'Fast trådløs', satellite: 'Satellit'
 };
+const icons = {
+  fiber: Cable, coax: CircleDot, mobile: Smartphone, xdsl: Phone, fwa: RadioTower, satellite: Satellite
+};
+const businessProviders = ['Dstny (tidl. ipvision)', 'Flexfone', 'GlobalConnect', 'ipnordic', 'Sentia', 'TD-K', 'TDC Erhverv'];
 
-function Technology({ provider }: { provider: Provider }) {
+type TechnologyProps = { provider: Provider; selected: string; onSelect: (technology: string) => void };
+
+function Technology({ provider, selected, onSelect }: TechnologyProps) {
   const hints: Record<string, string> = {
     DanskNet: 'kun erhverv', EWII: 'nye kunder', Fiberby: 'på forespørgsel',
     'K-Net': 'under test', Sentia: 'udvalgte pakker'
   };
   const hint = hints[provider.name];
-  return <>{provider.technologies?.map((item, index) => {
+  return <div className={styles.technologies}>{provider.technologies?.map((item) => {
     const status = provider.partial && !hint ? technologyStatus(provider.name, item) : null;
-    return <Fragment key={item}>{index > 0 && ', '}{labels[item] ?? item}
+    const label = labels[item] ?? item;
+    const active = selected === item;
+    return <Badge key={item} icon={icons[item as keyof typeof icons] ?? Cable} pressed={active}
+      title={active ? 'Vis alle teknologier' : `Vis kun ${label}`} onClick={() => onSelect(active ? 'all' : item)}>
+      {label}
       {status && <> <span className={styles[status]}>{status}</span></>}
-    </Fragment>;
-  })}{hint && <strong> ({hint})</strong>}</>;
+    </Badge>;
+  })}{hint && <strong>({hint})</strong>}</div>;
 }
 
 function technologyStatus(name: string, item: string) {
@@ -60,6 +70,7 @@ function DirectoryList() {
   const [query, setQuery] = useQueryState('q', { defaultValue: '', clearOnDefault: true });
   const [status, setStatus] = useQueryState('ipv6', { defaultValue: 'all', clearOnDefault: true });
   const [technology, setTechnology] = useQueryState('tech', { defaultValue: 'all', clearOnDefault: true });
+  const [businessOnly, setBusinessOnly] = useQueryState('erhverv', parseAsBoolean.withDefault(false));
   const [sort, setSort] = useQueryState('sort', parseAsStringLiteral(
     ['name', 'status', 'date'] as const
   ).withDefault('name'));
@@ -72,14 +83,14 @@ function DirectoryList() {
     const searchText = [provider.name, provider.comment, provider.assignedprefix, ...(provider.technologies ?? []), ...(provider.sources ?? []).map((source) => source.name)].filter(Boolean).join(' ').toLocaleLowerCase('da');
     const matchesText = !normalizedQuery || searchText.includes(normalizedQuery);
     const matchesStatus = status === 'all' || (status === 'full' ? provider.ipv6 === true && !provider.partial : status === 'partial' ? provider.partial === true : provider.ipv6 !== true);
-    return matchesText && matchesStatus && (technology === 'all' || provider.technologies?.includes(technology));
+    return matchesText && matchesStatus && (!businessOnly || businessProviders.includes(provider.name)) && (technology === 'all' || provider.technologies?.includes(technology));
   }).sort((a, b) => {
     let compared = 0;
     if (sort === 'name') compared = a.name.localeCompare(b.name, 'da');
     if (sort === 'status') compared = rank(a) - rank(b);
     if (sort === 'date') compared = (a.sources?.[0]?.date ?? '').localeCompare(b.sources?.[0]?.date ?? '');
     return direction === 'asc' ? compared : -compared;
-  }), [normalizedQuery, status, technology, sort, direction]);
+  }), [normalizedQuery, status, technology, businessOnly, sort, direction]);
 
   const fullCount = providers.filter((provider) => provider.ipv6 === true && !provider.partial).length;
   const partialCount = providers.filter((provider) => provider.partial === true).length;
@@ -114,7 +125,9 @@ function DirectoryList() {
         </select>
       </label>
     </div>
-    <p className={styles['directory__result-count']}>{filtered.length} {filtered.length === 1 ? 'udbyder' : 'udbydere'}</p>
+    <p className={styles['directory__result-count']}>{filtered.length} {filtered.length === 1 ? 'udbyder' : 'udbydere'}
+      {businessOnly && <> <Badge icon={BriefcaseBusiness} pressed title="Vis alle udbydere" onClick={() => setBusinessOnly(false)}>Kun erhverv <X size={12} aria-hidden="true" /></Badge></>}
+    </p>
 
     <div className={styles['directory__table-wrap']}>
       <table className={styles.directory__table}>
@@ -130,18 +143,21 @@ function DirectoryList() {
           const age = date ? new Date().getFullYear() - Number(date.slice(0, 4)) : 0;
           const open = expanded === provider;
           const logo = provider.url && logoFor(provider.url);
-          const business = ['Dstny (tidl. ipvision)', 'Flexfone', 'GlobalConnect', 'ipnordic', 'Sentia', 'TD-K', 'TDC Erhverv'].includes(provider.name);
+          const business = businessProviders.includes(provider.name);
           return <Fragment key={provider.name}>
             <tr className={open ? styles.open : styles.row} onClick={() => setExpanded(open ? null : provider)}>
-              <th scope="row"><button aria-expanded={open}>
+              <th scope="row"><div className={styles.provider}><button className={styles.name} aria-expanded={open}>
                 {logo
                   ? <img src={logo} alt="" width="22" height="22" />
                   : <span className={styles.avatar} aria-hidden="true">{provider.name.charAt(0)}</span>}
-                {provider.name}{business && <Badge icon={BriefcaseBusiness}>Erhverv</Badge>}
+                {provider.name}
                 <ChevronDown size={18} aria-hidden="true" />
-              </button></th>
+              </button>
+              {business && <Badge icon={BriefcaseBusiness} pressed={businessOnly}
+                title={businessOnly ? 'Vis alle udbydere' : 'Vis kun erhverv'} onClick={() => setBusinessOnly(!businessOnly)}>Erhverv</Badge>}
+              </div></th>
               <td><span className={statusClass(provider)}><i />{statusOf(provider)}</span></td>
-              <td><Technology provider={provider} /></td>
+              <td><Technology provider={provider} selected={technology} onSelect={setTechnology} /></td>
               <td className={styles.comment}>{!open && provider.comment}</td>
               <td>{date ? new Date(date).toLocaleDateString('da-DK', { month: 'short', year: 'numeric' }) : 'Ukendt'}
                 {age >= 5 && <> <Badge icon={Clock} tone="warning" title={`Kilden er ${age} år gammel`}>{age} år</Badge></>}

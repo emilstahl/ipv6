@@ -17,7 +17,7 @@
 .directory__result-count { margin: 0 0 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .directory__segments button:focus-visible { outline-offset: -3px }
 .directory__table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:15px }
-.directory__table button { display:flex; align-items:center; gap:4px; background:none; color:inherit; font:inherit; border:0; padding:0; cursor:pointer; text-align:left }
+.directory__table thead button, .name { display:flex; align-items:center; gap:4px; background:none; color:inherit; font:inherit; border:0; padding:0; cursor:pointer; text-align:left }
 .directory__table th, .directory__table td { text-align:left; padding:0 10px; height:56px; font-weight:400 }
 .directory__table thead th { height:40px; font-size:14px; font-weight:600; border-bottom:1px solid #abb5c7 }
 .directory__table th:first-child { width:24.6%; padding-left:16px }
@@ -25,13 +25,15 @@
 .directory__table th:nth-child(3) { width:20.7% }
 .directory__table th:last-child { width:245px }
 .directory__table tbody tr { border-bottom:1px solid var(--line) }
-.directory__table tbody th button { gap:10px; font-weight:600; overflow-wrap:anywhere }
+.provider, .technologies { display:flex; flex-wrap:wrap; align-items:center; gap:4px }
+.provider { column-gap:10px }
+.directory__table .name { gap:10px; font-weight:600; overflow-wrap:anywhere }
 .directory__table img { object-fit:contain; border-radius:4px }
 .avatar { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:4px; background:var(--line); color:var(--ink); font-size:13px; font-weight:700; line-height:1 }
 .directory__table tbody tr:has(th) { position:relative; cursor:pointer }
-.directory__table tbody th button > svg { position:absolute; right:16px; top:calc(50% - 9px) }
+.name > svg { position:absolute; right:16px; top:calc(50% - 9px) }
 .directory__table tbody .open { border:0 }
-.open svg { transform:rotate(180deg) }
+.open .name > svg { transform:rotate(180deg) }
 .open, .open + tr, .row:hover { background:var(--surface) }
 .directory__table small { color:var(--muted); font-size:13px; font-weight:400 }
 .directory__table strong, .directory__status--delvis { color:#915d00; font-weight:600 }
@@ -66,8 +68,8 @@
   .directory__table thead { display:none }
   .directory__table tbody tr { display:grid; grid-template-columns:1fr auto; padding:12px 30px 12px 0; gap:6px }
   .directory__table tbody tr > :is(th,td) { width:auto; height:auto; padding:0; font-size:13px }
-  .directory__table tbody th button > svg { right:4px }
-  .directory__table tbody th button { flex-wrap:wrap; gap:6px }
+  .name > svg { right:4px }
+  .directory__table .name { flex-wrap:wrap; gap:6px }
   .directory__table td:last-child { text-align:right }
   .directory__table .open + tr { display:block; padding:12px }
   .details { grid-template-columns:1fr; gap:16px }
