@@ -1,3 +1,4 @@
+import { mutate } from 'swr';
 import useSWRImmutable from 'swr/immutable';
 import useConsent from './use-consent';
 
@@ -44,24 +45,25 @@ function clearCache() {
   }
 }
 
-// Reloading the page asks for a fresh answer. Following links within the tab reuses the cached one.
+// After a reload the last answer is shown right away, and then looked up again in the background.
+const stale = new Set<Version>();
 if (typeof window !== 'undefined') {
   const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-  if (navigation?.type === 'reload') clearCache();
+  if (navigation?.type === 'reload') stale.add('v4').add('v6');
 }
 
-// Resolves to null when there is no address of that version, and rejects when IPInfo answers with something else
-// than an address, such as a rate limit. That says nothing about the connection, so it is never cached.
-async function fetchLookup([version, other]: [Version, Version]): Promise<Lookup | null> {
-  const cached = readCache(version);
-  // A cached failure only counts if the other version succeeded, so an outage is not remembered.
-  if (cached || (cached === null && readCache(other))) return cached;
+const isTimeout = (error: unknown) => error instanceof DOMException && error.name === 'TimeoutError';
+
+// Resolves to null when there is no address of that version. Rejects when there is no telling: on a timeout, or when
+// IPInfo answers with something else than an address, such as a rate limit. Neither is cached.
+async function requestLookup(version: Version): Promise<Lookup | null> {
   let response: Response;
   try {
     response = await fetch(endpoint(version), { signal: AbortSignal.timeout(8000) });
   } catch (error) {
-    // Unreachable over this version. A timeout may be temporary, so only a refused connection is cached.
-    if (!(error instanceof DOMException && error.name === 'TimeoutError')) writeCache(version, null);
+    if (isTimeout(error)) throw error;
+    // Unreachable over this version.
+    writeCache(version, null);
     return null;
   }
   if (!response.ok) throw new Error(`IPInfo answered ${response.status}`);
@@ -69,6 +71,28 @@ async function fetchLookup([version, other]: [Version, Version]): Promise<Lookup
   if (typeof body?.ip !== 'string') throw new Error('IPInfo answered without an address');
   writeCache(version, body);
   return body;
+}
+
+async function fetchLookup([version, other]: [Version, Version]): Promise<Lookup | null> {
+  const cached = readCache(version);
+  // A cached failure only counts if the other version succeeded, so an outage is not remembered.
+  if (cached || (cached === null && readCache(other))) {
+    if (stale.delete(version)) {
+      requestLookup(version).then(
+        (result) => mutate([version, other], result, { revalidate: false }),
+        // The last answer stays.
+        () => {},
+      );
+    }
+    return cached;
+  }
+  try {
+    return await requestLookup(version);
+  } catch (error) {
+    // A timeout over one version is shown as no address, without being remembered.
+    if (isTimeout(error)) return null;
+    throw error;
+  }
 }
 
 // SWR shares the result between the Astro islands.
