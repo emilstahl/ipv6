@@ -1,6 +1,7 @@
 import styles from './stats.module.css';
-import Pin, { type PinStatus } from './pin';
-import { providers as allProviders, pathOf, type Provider } from '../utils/providers';
+import PinCard from './pin-card';
+import type { PinStatus } from './pin';
+import { providers as allProviders, type Provider } from '../utils/providers';
 
 // Providers without a website have no pin logo to show.
 const providers = allProviders.filter((provider): provider is Provider & { url: string } => Boolean(provider.url));
@@ -176,15 +177,7 @@ export default function Stats() {
             </div>
             <div className={styles.pins}>
               {members.map((provider) => (
-                <a
-                  key={provider.slug}
-                  className={styles.pin}
-                  href={pathOf(provider)}
-                  title={provider.name}
-                  aria-label={provider.name}
-                >
-                  <Pin name={provider.name} url={provider.url} status={key} />
-                </a>
+                <PinCard key={provider.slug} provider={provider} status={key} />
               ))}
             </div>
           </article>
