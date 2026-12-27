@@ -66,6 +66,7 @@
 }
 
 .compact {
+  min-height: 154px;
   padding: 18px 20px;
   gap: 20px;
   border-radius: 11px;
@@ -80,7 +81,7 @@
   }
 }
 
-/* A full IPv6 address takes two lines on phones. Reserve both so the card does not grow when it arrives. */
+/* A full IPv6 address also takes two lines on phones. Reserve both so the card does not grow when it arrives. */
 @media (max-width: 480px) {
   .check {
     min-height: 154px;
