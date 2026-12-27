@@ -67,6 +67,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # The sitemap dates each provider page by the last commit to its data file.
+          fetch-depth: 0
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile

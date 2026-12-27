@@ -1,0 +1,55 @@
+---
+import { siGithub } from 'simple-icons';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../theme.css';
+import Logo from '../components/logo';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const github = 'https://github.com/emilstahl/ipv6';
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/icon-mark-enabled.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="/">
+          <Logo client:load />
+        </a>
+        <a href={github}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={siGithub.path}></path>
+          </svg>
+          <span class="github-label">Bidrag på GitHub</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap bar">
+      <div>
+        © 2013 - {new Date().getFullYear()} IPv6-adresse.dk <a href="https://x.com/ipv6dk">@ipv6dk</a>{' '}
+        <a href="mailto:ipv6@ipv6-adresse.dk">ipv6@ipv6-adresse.dk</a>
+      </div>
+      <div>
+        Et projekt af Emil Stahl <a href="https://github.com/emilstahl">@emilstahl</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+---
+import { ArrowUpRight, MessageSquare } from 'lucide-react';
+import { formatDate, sourceTitle, type Provider } from '../directory/providers';
+
+const { sources = [] } = Astro.props as { sources?: Provider['sources'] };
+const items = sources.map(({ name, url, date }) => {
+  if (!url) return { title: sourceTitle(name), date };
+  const { hostname, pathname } = new URL(url);
+  const host = hostname.replace(/^www\./, '');
+  const sender = host === 'x.com' ? `@${pathname.split('/')[1]}` : host;
+  // The sender is shown next to the title, so drop it from names like "Blog (domain)".
+  return { title: sourceTitle(name).replace(` (${host})`, ''), url, sender, date };
+});
+---
+
+<ul>
+  {items.map(({ title, url, sender, date }) => (
+    <li>
+      {url ? <ArrowUpRight size={16} aria-hidden="true" /> : <MessageSquare size={16} aria-hidden="true" />}
+      <div>
+        {url ? (
+          <a href={url} target="_blank" rel="noreferrer">
+            {title}
+          </a>
+        ) : (
+          <b>{title}</b>
+        )}
+        <small>
+          {sender && <span>{sender}</span>}
+          <span>{formatDate(date)}</span>
+        </small>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  li :global(svg) {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  div,
+  small {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+
+  a,
+  b {
+    font-size: 14px;
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 850px) {
+    div {
+      flex-direction: column;
+    }
+  }
+</style>

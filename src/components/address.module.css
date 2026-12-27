@@ -1,5 +1,4 @@
-.intro,
-.check {
+.intro {
   display: flex;
   align-items: center;
 }
@@ -24,46 +23,6 @@
   margin: 24px 0;
   max-width: 520px;
   color: var(--soft);
-}
-
-.check {
-  max-width: 465px;
-  min-height: 114px;
-  padding: 20px 39px;
-  gap: 39px;
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1.5px 3px #00000024;
-  font-size: 18px;
-  line-height: normal;
-  letter-spacing: -0.035em;
-}
-
-.check-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-
-.check-icon img {
-  grid-area: 1 / 1;
-}
-
-.check div {
-  min-width: 0;
-}
-
-.check small {
-  display: block;
-  margin-top: 4.5px;
-  max-width: 135px;
-  font-size: 13.5px;
-  letter-spacing: -0.035em;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .findProvider {
@@ -108,11 +67,5 @@
   .bits {
     width: 100%;
     max-width: 480px;
-  }
-
-  .check {
-    padding: 18px;
-    gap: 16px;
-    font-size: 16px;
   }
 }

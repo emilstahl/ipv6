@@ -1,4 +1,5 @@
 import { Cable, Check, CircleDot, CircleQuestionMark, Phone, RadioTower, Satellite, Smartphone, X } from 'lucide-react';
+import type { Provider } from './providers';
 export const labels: Record<string, string> = {
   fiber: 'Fiber',
   coax: 'Coax',
@@ -24,3 +25,13 @@ export function technologyStatus(name: string, item: string): keyof typeof statu
   if (item === 'coax' || item === 'xdsl') return 'nej';
   return 'ukendt';
 }
+
+export type Support = 'ja' | 'nej' | 'delvist' | 'ukendt';
+export function supportOn(provider: Provider, item: string): Support {
+  if (!provider.ipv6) return 'nej';
+  if (!provider.partial) return 'ja';
+  // A remark limits who gets IPv6, so no single technology can be called fully supported or unsupported.
+  return provider.remark ? 'delvist' : technologyStatus(provider.name, item);
+}
+export const sortTechnologies = (items: string[] = []) =>
+  [...items].sort((a, b) => technologyOrder.indexOf(a) - technologyOrder.indexOf(b));

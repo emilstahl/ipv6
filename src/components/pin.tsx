@@ -6,7 +6,9 @@ export type PinStatus = 'full' | 'partial' | 'none';
 const shape =
   'M51.8367 24.3682C51.8367 36.5008 34.222 57.9963 29.8183 57.9963C25.4147 57.9963 7.8 36.5008 7.8 24.3682C7.8 12.2355 17.658 2.4 29.8183 2.4C41.9787 2.4 51.8367 12.2355 51.8367 24.3682Z';
 
-export default function Pin({ name, url, status }: { name: string; url: string; status: PinStatus }) {
+type Props = { name: string; url: string; status: PinStatus; size?: number };
+
+export default function Pin({ name, url, status, size = 60 }: Props) {
   const id = useId();
   const gradient = `${id}-gradient`;
   const half = `${id}-half`;
@@ -15,7 +17,7 @@ export default function Pin({ name, url, status }: { name: string; url: string; 
   const [from, to] = status === 'none' ? ['#FF8934', '#C92C6E'] : ['#34FF91', '#2CC974'];
 
   return (
-    <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 60 60" aria-hidden="true">
       <defs>
         <radialGradient
           id={gradient}
