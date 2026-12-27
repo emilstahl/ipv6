@@ -1,0 +1,55 @@
+name: Release and deploy
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Bump version from unreleased commits
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=$(git log --first-parent -1 --format=%H --grep='^chore(release): v' -- package.json)
+          base=${base:-$BEFORE}
+          if [[ "$base" =~ ^0+$ ]]; then
+            base=$(git hash-object -t tree /dev/null)
+          fi
+          if [ "$base" = "$(git rev-parse HEAD)" ]; then
+            exit 0
+          fi
+
+          git log --format=%B "$base..HEAD" > "$RUNNER_TEMP/messages"
+          bump=patch
+          if grep -Eq '^[[:alnum:]-]+(\(.+\))?!: |^BREAKING[ -]CHANGE: ' "$RUNNER_TEMP/messages"; then
+            bump=major
+          elif grep -Eq '^feat(\(.+\))?: ' "$RUNNER_TEMP/messages"; then
+            bump=minor
+          fi
+
+          version=$(npm version "$bump" --no-git-tag-version --ignore-scripts)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(release): $version" -- package.json
+      - run: bun run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: git push origin HEAD:master
+      - run: bun run wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
