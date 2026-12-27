@@ -45,3 +45,7 @@ code { font:400 13px 'JetBrains Mono Variable', monospace; overflow-wrap:anywher
   footer.bar { padding-block:24px }
   .bar div { gap:6px }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}

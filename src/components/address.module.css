@@ -30,7 +30,17 @@
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.hero :global(.button) { margin-top:24px; background:var(--green); color:var(--ink) }
+.findProvider {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:24px;
+  padding:12px 0;
+  color:var(--green);
+  font-weight:600;
+  text-decoration:none;
+}
+.findProvider:hover { text-decoration:underline }
 .bits { width:min(480px,42%); font-size:15px; color:var(--soft) }
 .bits a { display:block; width:fit-content; margin-top:4px; color:var(--surface) }
 @media(max-width:850px) {
