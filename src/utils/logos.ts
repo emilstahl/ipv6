@@ -8,4 +8,7 @@ const logos = new Map(
   Object.entries(files).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.webp'.length), url]),
 );
 
-export const logoFor = (providerUrl: string) => logos.get(new URL(providerUrl).hostname.replace(/^www\./, ''));
+const hostOf = (providerUrl: string) => new URL(providerUrl).hostname.replace(/^www\./, '');
+export const logoFor = (providerUrl: string) => logos.get(hostOf(providerUrl));
+export const logoFileFor = (providerUrl: string) =>
+  logos.has(hostOf(providerUrl)) ? `${hostOf(providerUrl)}.webp` : undefined;

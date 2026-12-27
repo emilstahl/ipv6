@@ -8,9 +8,18 @@ import Footer from '../components/footer.astro';
 interface Props {
   title: string;
   description?: string;
+  // File name under /og, without the extension.
+  card?: string;
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const {
+  title,
+  description = 'Se hvilke danske internetudbydere der tilbyder IPv6, med kilder, og test om din egen forbindelse har IPv6.',
+  card = 'forside',
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/(?<=.)\/$/, ''), Astro.site);
+const image = new URL(`/og/${card}.png`, Astro.site);
 const github = 'https://github.com/emilstahl/ipv6';
 ---
 
@@ -20,9 +29,33 @@ const github = 'https://github.com/emilstahl/ipv6';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/icon-mark-enabled.svg" />
-    <link rel="canonical" href={canonical} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#192945" media="(prefers-color-scheme: dark)" />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <meta name="robots" content="max-image-preview:large" />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IPv6-adresse.dk" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ipv6dk" />
+    <meta name="twitter:image:alt" content={title} />
     <slot name="head" />
   </head>
   <body>
