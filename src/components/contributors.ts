@@ -1,4 +1,5 @@
 import process from 'node:process';
+import hidden from './hidden-contributors.json';
 
 export interface Contributor {
   username: string;
@@ -54,10 +55,11 @@ async function fetchContributors(): Promise<Contributor[]> {
     listed.push(...batch);
     if (batch.length < 100) break;
   }
+  const hiddenLogins = new Set(hidden.map((login) => login.toLowerCase()));
   // GitHub lists them by number of commits, and Promise.all keeps that order.
   return Promise.all(
     listed
-      .filter(({ type }) => type === 'User')
+      .filter(({ login, type }) => type === 'User' && !hiddenLogins.has(login.toLowerCase()))
       .map(async ({ login }) => {
         const user = await github<User>(`users/${login}`);
         return {
