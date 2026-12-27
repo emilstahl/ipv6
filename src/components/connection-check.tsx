@@ -1,27 +1,76 @@
-import useAddress from '../hooks/use-address';
+import { Fragment } from 'react';
+import useAddress, { type Lookup, type Status } from '../hooks/use-address';
 import styles from './connection-check.module.css';
 
+const titles: Record<Exclude<Status, 'pending'>, string> = {
+  ipv6: 'Du har IPv6-understøttelse',
+  ipv4: 'Du har desværre ikke IPv6',
+  error: 'Kunne ikke hente din adresse',
+};
+
+function network({ as_name, asn, country_code }: Lookup) {
+  const country = country_code && new Intl.DisplayNames('da', { type: 'region' }).of(country_code);
+  return [as_name, asn, country].filter(Boolean).join(' · ');
+}
+
 export default function ConnectionCheck({ compact = false }: { compact?: boolean }) {
-  const { ip, isIPv6 } = useAddress();
+  const { status, ipv4, ipv6, ipv4Pending } = useAddress();
+  const pending = status === 'pending';
+  const main = ipv6 ?? ipv4;
   return (
     <div className={compact ? `${styles.check} ${styles.compact}` : styles.check} role="status">
-      {ip && (
-        <span className={styles['check-icon']} aria-hidden="true">
-          <img src={isIPv6 ? '/ipv6.svg' : '/ipv4.svg'} alt="" />
-          <img src={isIPv6 ? '/tick.svg' : '/cross.svg'} alt="" />
-        </span>
+      {pending ? (
+        <span className={`skeleton ${styles.icon}`} aria-hidden="true" />
+      ) : (
+        status !== 'error' && (
+          <span className={styles.icon} aria-hidden="true">
+            <img src={`/${status}.svg`} alt="" />
+            <img src={status === 'ipv6' ? '/tick.svg' : '/cross.svg'} alt="" />
+          </span>
+        )
       )}
-      <div>
-        <strong>
-          {ip === undefined
-            ? 'Tjekker din forbindelse…'
-            : !ip
-              ? 'Kunne ikke hente din adresse'
-              : isIPv6
-                ? 'Du har IPv6-understøttelse'
-                : 'Du har desværre ikke IPv6'}
-        </strong>
-        <small title={ip}>{ip}</small>
+      <div className={styles.body}>
+        {pending ? (
+          <>
+            <span className={styles.hidden}>Tjekker din forbindelse…</span>
+            <span className={styles.title} aria-hidden="true">
+              <span className="skeleton" style={{ width: '13em' }} />
+            </span>
+            <span className={styles.ipv6} aria-hidden="true">
+              <span className="skeleton" style={{ width: '100%' }} />
+            </span>
+          </>
+        ) : (
+          <>
+            <strong className={styles.title}>{titles[status]}</strong>
+            {ipv6 && (
+              <code className={styles.ipv6}>
+                {/* Break long addresses between groups, never inside one. */}
+                {ipv6.ip.split(':').map((group, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && ':'}
+                    <wbr />
+                    {group}
+                  </Fragment>
+                ))}
+              </code>
+            )}
+          </>
+        )}
+        {status !== 'error' && (
+          <small>
+            IPv4{' '}
+            {ipv4Pending ? (
+              <span className="skeleton" style={{ width: '9em' }} aria-hidden="true" />
+            ) : (
+              <code>{ipv4?.ip ?? 'ingen adresse'}</code>
+            )}
+            {ipv6 && ipv4 && ipv4.asn !== ipv6.asn && ` (${ipv4.as_name})`}
+          </small>
+        )}
+        {status !== 'error' && (
+          <small>{pending || !main ? <span className="skeleton" style={{ width: '16em' }} /> : network(main)}</small>
+        )}
       </div>
     </div>
   );

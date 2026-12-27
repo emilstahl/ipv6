@@ -24,14 +24,15 @@ function rows(ip = '') {
   });
 }
 
-export default function AddressBits({ ip }: { ip?: string }) {
+export default function AddressBits({ ip, pending = false }: { ip?: string; pending?: boolean }) {
   const one = ip?.includes(':') ? styles.green : styles.orange;
   return (
     <>
       <div className={styles.heading}>
-        Din adresse i bits <code>{ip}</code>
+        Din adresse i bits{' '}
+        {pending ? <span className={`skeleton ${styles.address}`} aria-hidden="true" /> : <code>{ip}</code>}
       </div>
-      <div className={styles.matrix}>
+      <div className={pending ? `${styles.matrix} ${styles.pending}` : styles.matrix}>
         <div className={styles.rows} aria-hidden="true">
           {rows(ip).map(({ label, bytes }, row) => (
             <div className={styles.row} key={row}>
@@ -39,7 +40,12 @@ export default function AddressBits({ ip }: { ip?: string }) {
               {bytes.map((byte, i) => (
                 <div className={styles.byte} key={i}>
                   {byte.map((bit, j) => (
-                    <i key={j} className={bit === '1' ? one : bit === '0' ? styles.zero : styles.empty} />
+                    <i
+                      key={j}
+                      className={bit === '1' ? one : bit === '0' ? styles.zero : styles.empty}
+                      // Position in the diagonal shimmer while the address is being looked up.
+                      style={pending ? { animationDelay: `${(row + i * 8 + j) * 45}ms` } : undefined}
+                    />
                   ))}
                 </div>
               ))}

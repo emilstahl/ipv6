@@ -59,6 +59,28 @@
   opacity: 0.45;
 }
 
+.address {
+  width: 16em;
+  max-width: 55%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pending .empty {
+    animation: shimmer 1.6s ease-in-out infinite backwards;
+  }
+}
+
+@keyframes shimmer {
+  30% {
+    background: var(--control);
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0.45;
+  }
+}
+
 @container (max-width:400px) {
   .rows {
     gap: 6px;

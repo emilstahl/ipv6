@@ -1,27 +1,39 @@
-import { useEffect, useState } from 'react';
+import useSWRImmutable from 'swr/immutable';
 
-let lookup: Promise<string> | undefined;
-
-async function fetchAddress() {
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 8000);
-  try {
-    const response = await fetch('https://api64.ipify.org?format=json', { signal: controller.signal });
-    const result = await response.json();
-    return response.ok && typeof result.ip === 'string' ? result.ip : '';
-  } catch {
-    return '';
-  } finally {
-    window.clearTimeout(timeout);
-  }
+export interface Lookup {
+  ip: string;
+  asn?: string;
+  as_name?: string;
+  country_code?: string;
 }
 
-export default function useAddress() {
-  const [ip, setIp] = useState<string>();
-  useEffect(() => {
-    lookup ??= fetchAddress();
-    lookup.then(setIp);
-  }, []);
+export type Status = 'pending' | 'ipv6' | 'ipv4' | 'error';
 
-  return { ip, isIPv6: ip ? ip.includes(':') : undefined };
+// ipinfo Lite token. It is sent from the browser, so it is public by design.
+const endpoint = (version: 'v4' | 'v6') => `https://${version}.api.ipinfo.io/lite/me?token=81da716be36dbf`;
+
+async function fetchLookup(url: string): Promise<Lookup> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(`Lookup failed with ${response.status}`);
+  const result = await response.json();
+  if (typeof result.ip !== 'string') throw new Error('Lookup returned no address');
+  return result;
+}
+
+// A failed IPv6 lookup is an answer, not something to retry. SWR shares the result between the Astro islands.
+const options = { shouldRetryOnError: false, dedupingInterval: 60_000 };
+
+export default function useAddress() {
+  const v4 = useSWRImmutable(endpoint('v4'), fetchLookup, options);
+  const v6 = useSWRImmutable(endpoint('v6'), fetchLookup, options);
+
+  const status: Status = v6.data ? 'ipv6' : !v6.error ? 'pending' : v4.data ? 'ipv4' : v4.error ? 'error' : 'pending';
+
+  return {
+    status,
+    ipv4: v4.data,
+    ipv6: v6.data,
+    ipv4Pending: !v4.data && !v4.error,
+    isIPv6: status === 'ipv6' ? true : status === 'ipv4' ? false : undefined,
+  };
 }
