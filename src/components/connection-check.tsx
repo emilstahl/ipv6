@@ -18,7 +18,7 @@ function network({ as_name, asn, country_code }: Lookup) {
 }
 
 export default function ConnectionCheck({ compact = false }: { compact?: boolean }) {
-  const { status, ipv4, ipv6, ipv4Pending, refresh } = useAddress();
+  const { status, ipv4, ipv6, ipv4Pending, ipv4Failed, refresh } = useAddress();
   const pending = status === 'pending';
   const main = ipv6 ?? ipv4;
   const busy = pending || ipv4Pending;
@@ -64,6 +64,9 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
             )}
           </>
         )}
+        {status === 'error' && (
+          <small>IPInfo svarede ikke. Tjek din forbindelse eller din adblocker, og prøv igen om lidt.</small>
+        )}
         {status === 'denied' && (
           <button type="button" className={styles.allow} onClick={() => setConsent('granted')}>
             Tjek den nu via IPInfo
@@ -75,7 +78,7 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
             {ipv4Pending ? (
               <span className="skeleton" style={{ width: '9em' }} aria-hidden="true" />
             ) : (
-              <code>{ipv4?.ip ?? 'ingen adresse'}</code>
+              <code>{ipv4?.ip ?? (ipv4Failed ? 'kunne ikke hentes' : 'ingen adresse')}</code>
             )}
             {ipv6 && ipv4 && ipv4.asn !== ipv6.asn && ` (${ipv4.as_name})`}
           </small>

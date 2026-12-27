@@ -50,25 +50,30 @@ if (typeof window !== 'undefined') {
   if (navigation?.type === 'reload') clearCache();
 }
 
-// Resolves to null when there is no address of that version.
+// Resolves to null when there is no address of that version, and rejects when IPInfo answers with something else
+// than an address, such as a rate limit. That says nothing about the connection, so it is never cached.
 async function fetchLookup([version, other]: [Version, Version]): Promise<Lookup | null> {
   const cached = readCache(version);
   // A cached failure only counts if the other version succeeded, so an outage is not remembered.
   if (cached || (cached === null && readCache(other))) return cached;
-  let result: Lookup | null = null;
+  let response: Response;
   try {
-    const response = await fetch(endpoint(version), { signal: AbortSignal.timeout(8000) });
-    const body = response.ok ? await response.json() : undefined;
-    if (typeof body?.ip === 'string') result = body;
-  } catch {
-    // Unreachable over this version.
+    response = await fetch(endpoint(version), { signal: AbortSignal.timeout(8000) });
+  } catch (error) {
+    // Unreachable over this version. A timeout may be temporary, so only a refused connection is cached.
+    if (!(error instanceof DOMException && error.name === 'TimeoutError')) writeCache(version, null);
+    return null;
   }
-  writeCache(version, result);
-  return result;
+  if (!response.ok) throw new Error(`IPInfo answered ${response.status}`);
+  const body = await response.json();
+  if (typeof body?.ip !== 'string') throw new Error('IPInfo answered without an address');
+  writeCache(version, body);
+  return body;
 }
 
 // SWR shares the result between the Astro islands.
-const options = { dedupingInterval: 60_000 };
+// No automatic retries, which would only add to a rate limit. The visitor can try again with the button.
+const options = { dedupingInterval: 60_000, shouldRetryOnError: false };
 
 export default function useAddress() {
   const consent = useConsent();
@@ -77,16 +82,22 @@ export default function useAddress() {
   const v4 = useSWRImmutable<Lookup | null>(granted ? ['v4', 'v6'] : null, fetchLookup, options);
   const v6 = useSWRImmutable<Lookup | null>(granted ? ['v6', 'v4'] : null, fetchLookup, options);
 
+  // An earlier error stays around while looking up again, so it only counts once the lookup has settled.
+  const failed = (lookup: typeof v4) => lookup.data === undefined && !lookup.isValidating && !!lookup.error;
+  const pending = (lookup: typeof v4) => lookup.data === undefined && !failed(lookup);
+
   const status: Status =
     consent === 'ask' || consent === 'denied'
       ? consent
       : v6.data
         ? 'ipv6'
-        : v6.data === undefined || v4.data === undefined
-          ? 'pending'
-          : v4.data
-            ? 'ipv4'
-            : 'error';
+        : failed(v6)
+          ? 'error'
+          : pending(v6) || pending(v4)
+            ? 'pending'
+            : v4.data
+              ? 'ipv4'
+              : 'error';
 
   function refresh() {
     clearCache();
@@ -99,7 +110,8 @@ export default function useAddress() {
     status,
     ipv4: v4.data ?? undefined,
     ipv6: v6.data ?? undefined,
-    ipv4Pending: v4.data === undefined,
+    ipv4Pending: pending(v4),
+    ipv4Failed: failed(v4),
     isIPv6: status === 'ipv6' ? true : status === 'ipv4' ? false : undefined,
     refresh,
   };
