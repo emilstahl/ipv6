@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import AddressBits from './address-bits'
 import styles from './address.module.css'
 import useAddress from '../hooks/use-address'
@@ -19,7 +20,10 @@ export default function Address() {
           <div><strong>{ip === undefined ? 'Tjekker din forbindelse…' : !ip ? 'Kunne ikke hente din adresse' : isIPv6 ? 'Du har IPv6-understøttelse' : 'Du har desværre ikke IPv6'}</strong>
           <small title={ip}>{ip}</small></div>
         </div>
-        <a className="button" href="#udbydere">Find en udbyder med IPv6</a>
+        <a className={styles.findProvider} href="#udbydere">
+          <ChevronDown size={18} aria-hidden="true" />
+          Find en udbyder med IPv6
+        </a>
       </div>
       <div className={styles.bits}>
         <AddressBits ip={ip} />
