@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, ChevronDown } from 'luci
 import { Fragment, useMemo, useState } from 'react';
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import { NuqsAdapter } from 'nuqs/adapters/react';
+import { logoFor } from './logos';
 
 type Source = { date?: string; name?: string; url?: string };
 type Provider = {
@@ -27,8 +28,6 @@ const rank = (provider: Provider) => provider.partial ? 1 : provider.ipv6 ? 0 : 
 const labels: Record<string, string> = {
   fiber: 'Fiber', coax: 'Coax', mobile: 'Mobil', xdsl: 'xDSL', fwa: 'Fast trådløs', satellite: 'Satellit'
 };
-const pins = import.meta.glob('/public/pins/*');
-const logos = new Map(Object.keys(pins).map(path => [path.slice(13, path.lastIndexOf('.')), path.slice(7)]));
 
 function Technology({ provider }: { provider: Provider }) {
   const hints: Record<string, string> = {
@@ -129,7 +128,7 @@ function DirectoryList() {
           const date = provider.sources?.[0]?.date;
           const age = date ? new Date().getFullYear() - Number(date.slice(0, 4)) : 0;
           const open = expanded === provider;
-          const logo = provider.url && logos.get(new URL(provider.url).hostname);
+          const logo = provider.url && logoFor(provider.url);
           const business = ['Dstny (tidl. ipvision)', 'Flexfone', 'GlobalConnect', 'ipnordic', 'Sentia', 'TD-K', 'TDC Erhverv'].includes(provider.name);
           return <Fragment key={provider.name}>
             <tr className={open ? styles.open : styles.row} onClick={() => setExpanded(open ? null : provider)}>
