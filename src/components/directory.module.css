@@ -22,12 +22,11 @@
 .directory__table thead th { height:40px; font-size:14px; font-weight:600; border-bottom:1px solid #abb5c7 }
 .directory__table th:first-child { width:24.6%; padding-left:16px }
 .directory__table th:nth-child(2) { width:7.9% }
-.directory__table th:nth-child(3) { width:20.7% }
+.directory__table th:nth-child(3) { width:25% }
 .directory__table th:last-child { width:245px }
 .directory__table tbody tr { border-bottom:1px solid var(--line) }
 .provider, .technologies { display:flex; flex-wrap:wrap; align-items:center; gap:4px }
 .provider { column-gap:10px }
-.hint { flex-basis:100% }
 .directory__table .name { gap:10px; font-weight:600; overflow-wrap:anywhere }
 .directory__table img { object-fit:contain; border-radius:4px }
 .avatar { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:4px; background:var(--line); color:var(--ink); font-size:13px; font-weight:700; line-height:1 }
@@ -52,6 +51,7 @@
 .details { display:grid; grid-template-columns:52% 1fr; gap:6%; overflow-wrap:anywhere }
 .details b, .details a { font-size:14px; font-weight:600 }
 .details b { display:block; margin-bottom:4px }
+.details p + b { margin-top:16px }
 .details b + b, .details b:not(:first-child), .details div > a { display:block; margin-top:16px }
 .details small { margin-left:8px }
 .details svg { vertical-align:middle }
