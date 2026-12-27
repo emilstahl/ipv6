@@ -9,6 +9,9 @@
     "preview": "astro preview",
     "fetch-logo": "bun scripts/fetch-logo.ts",
     "fetch-all-logos": "bun scripts/fetch-all-logos.ts",
+    "validate:data": "bun run --bun ajv validate -s public/schema.json -d 'data/**/*.json' --all-errors",
+    "format:data": "prettier --write 'data/**/*.json'",
+    "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint . && stylelint \"src/**/*.css\""
   },
@@ -28,6 +31,7 @@
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "ajv-cli": "5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",

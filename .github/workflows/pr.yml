@@ -33,11 +33,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
-      - run: bunx --bun --package ajv-cli@5 ajv validate -s public/schema.json -d 'data/**/*.json' --all-errors
       - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run validate:data
       - id: format
         run: |
-          bunx --no-install prettier --write 'data/**/*.json'
+          bun run format:data
           if ! git diff --quiet -- data; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -58,7 +58,7 @@ jobs:
           git -c credential.helper='!gh auth git-credential' push origin "HEAD:refs/heads/$BRANCH"
       - if: steps.format.outputs.changed
         run: |
-          echo "::error::Data required formatting. Run bun run format or check the bot commit."
+          echo "::error::Data required formatting. Run bun run format:data or check the bot commit."
           exit 1
 
   build:
@@ -71,7 +71,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run lint
-      - run: bunx --no-install prettier --check .
+      - run: bun run format:check
       - run: bun run build
       - uses: actions/upload-artifact@v4
         with:
