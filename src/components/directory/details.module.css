@@ -1,0 +1,51 @@
+td.cell:has(.details) {
+  padding: 4px 48px 26px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  gap: 6%;
+  overflow-wrap: anywhere;
+}
+
+.details b,
+.details a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.details b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.details p + b {
+  margin-top: 16px;
+}
+
+.details b + b,
+.details b:not(:first-child),
+.details div > a {
+  display: block;
+  margin-top: 16px;
+}
+
+.details small {
+  margin-left: 8px;
+}
+
+.details svg {
+  vertical-align: middle;
+}
+
+.details a {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .details {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

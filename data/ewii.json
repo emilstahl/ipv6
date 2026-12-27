@@ -4,6 +4,7 @@
   "url": "https://www.ewii.dk/privat/bredbaand/",
   "ipv6": true,
   "assignedprefix": "/48",
+  "remark": "Nye kunder",
   "comment": "Nye kunder på EWII Bredbånd altid får en IPv6-adresse. Eksisterende kunder bliver migreret løbende",
   "partial": true,
   "technologies": ["fiber", "coax"],
