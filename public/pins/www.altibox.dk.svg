@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="www.altibox.dk">
+<g id="FavIcon">
+<path id="Ellipse 1" d="M51.8367 24.3682C51.8367 36.5008 34.222 57.9963 29.8183 57.9963C25.4147 57.9963 7.8 36.5008 7.8 24.3682C7.8 12.2355 17.658 2.4 29.8183 2.4C41.9787 2.4 51.8367 12.2355 51.8367 24.3682Z" fill="url(#paint0_radial_0_278)"/>
+</g>
+<circle id="Plade" cx="30" cy="25.0183" r="14" fill="white"/>
+<rect id="Udbyderlogo" x="22" y="17.0183" width="16" height="16" rx="2" fill="url(#pattern0_0_278)"/>
+</g>
+<defs>
+<pattern id="pattern0_0_278" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_278" transform="scale(0.015625)"/>
+</pattern>
+<radialGradient id="paint0_radial_0_278" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(7.8 7.0789) rotate(36.2063) scale(71.2892 56.4667)">
+<stop stop-color="#34FF91"/>
+<stop offset="1" stop-color="#2CC974"/>
+</radialGradient>
+<image id="image0_0_278" width="64" height="64" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAZlBMVEXORDv////subX45uT12tn01dP+/PzQTkbkmZT89fX9+Pjuv7zYbWboqaXvxMHSVU367ezWY1vTWVHqr6vPSUDac2zmoZzcenTfh4HXaGHbeHHtvLjUXlbnpJ/wyMXpran34N/ikItt2Gl3AAABQ0lEQVRYhe2V2XqDIBBGWQxo3AW3NLH1/V+yNAWDqOnQXLUf/5XOclScBaGgoKD/L9nGIi1I1/NfpY8kwVrnNFOGgt6Vw9KbAq9UlOj0fUVA+UOCHVWjD6Bz078IFA7Yy18EAPRWOKvcj/kZUFYmNslHiRC/vDEvADGhaWlMdeQBuJrH3SyjnOCA991A+QEG6BOonPrNoAAT2LmOCQiIdVzjOnogQP8DunFwBgPoii+2HmApR4dhwGY6Bhx7Vppe/YSXD9H8xqvrGDwL6eY6oIVkSjkp1+YW3As53jtGTsGAxrSzsPNPGAxAwoROSz9kSzNDAHwZaWdxUU3dDI9pAgKg1h6BzL4BAtCMnwi0WGb3sdhvsajpUbn5tPbajagkq5dghPstV6VaPBaMqJWBRHdthuUTjXNOiIgz6ZETFBT0d/UJbI8LVQ5UM1YAAAAASUVORK5CYII="/>
+</defs>
+</svg>

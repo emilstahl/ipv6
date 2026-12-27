@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="skywire.dk">
+<g id="FavIcon">
+<path id="Ellipse 1" d="M51.8367 24.3682C51.8367 36.5008 34.222 57.9963 29.8183 57.9963C25.4147 57.9963 7.8 36.5008 7.8 24.3682C7.8 12.2355 17.658 2.4 29.8183 2.4C41.9787 2.4 51.8367 12.2355 51.8367 24.3682Z" fill="url(#paint0_radial_0_98)"/>
+</g>
+<circle id="Plade" cx="30" cy="25.0183" r="14" fill="white"/>
+<rect id="Udbyderlogo" x="22" y="17.0183" width="16" height="16" rx="2" fill="url(#pattern0_0_98)"/>
+</g>
+<defs>
+<pattern id="pattern0_0_98" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_98" transform="scale(0.0625)"/>
+</pattern>
+<radialGradient id="paint0_radial_0_98" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(7.8 7.0789) rotate(36.2063) scale(71.2892 56.4667)">
+<stop stop-color="#FFBA34"/>
+<stop offset="0.0001" stop-color="#FF8934"/>
+<stop offset="1" stop-color="#C92C6E"/>
+</radialGradient>
+<image id="image0_0_98" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAdVBMVEX////+///9/v////7+//7+/v3K7/fe9frj9/um5PLP8PiI2+2e4vGU3+/z+/3t+fz3+/LV6rnB4Jfb7cRWzOa06PR01OrC7fXG7vqT3N7p88/m89nR6LPJ5KYuvt+r5fBHx+ue3cur02Gm02+x2Hyl0mnx+OfUQKdyAAAAiUlEQVQYlY2O3RaCIBCEhx8lUBTC0LLConr/R2yTi+rO72LOzuyePQNsgHHO2I/nq/kmHDtdK7XOUnzUNErrtqZNwdiO7nsLCecdqZ6gjEI7Am4fKOitHg5xnI6n+XwJdINOxXhNy+2ec348X/TLNCmlwfkQwuxLBQb6IgUBUZpSVVkRsvqvu403174F9Oy7uUEAAAAASUVORK5CYII="/>
+</defs>
+</svg>
