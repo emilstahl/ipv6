@@ -75,6 +75,8 @@ jobs:
       - run: bun run lint
       - run: bun run format:check
       - run: bun run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         with:
           name: site
