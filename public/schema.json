@@ -3,14 +3,7 @@
   "description": "IPv6-adresse ISP Schema",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "name",
-    "url",
-    "ipv6",
-    "partial",
-    "technologies",
-    "comment"
-  ],
+  "required": ["name", "url", "ipv6", "partial", "technologies", "comment"],
   "properties": {
     "$schema": {
       "type": "string",

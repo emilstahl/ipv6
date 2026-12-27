@@ -8,7 +8,28 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.neutral { background: var(--line); color: var(--muted); font-weight: 400 }
-.warning { background: var(--warning-bg); color: var(--warning); font-weight: 500 }
-button.badge { border: 0; font-family: inherit; line-height: inherit; cursor: pointer }
-button.badge:hover, button.badge[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; color: var(--ink) }
+
+.neutral {
+  background: var(--line);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-weight: 500;
+}
+
+button.badge {
+  border: 0;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+button.badge:hover,
+button.badge[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px currentcolor;
+  color: var(--ink);
+}
