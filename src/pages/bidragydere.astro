@@ -17,13 +17,12 @@ const contributors = await getContributors();
       <a href="https://github.com/emilstahl/ipv6">GitHub</a>.
     </p>
     <ul>
-      {contributors.map(({ username, name, description, image, website, profile }) => (
+      {contributors.map(({ username, name, image, website, profile }) => (
         <li>
           <Image src={image} alt="" width={64} height={64} densities={[2]} />
           <div>
             <h2>{name}</h2>
             <a href={profile}>@{username}</a>
-            {description && <p>{description}</p>}
             {website && (
               <a class="website" href={website} rel="nofollow">
                 {website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
@@ -85,10 +84,6 @@ const contributors = await getContributors();
 
   h2 + a {
     color: var(--muted);
-  }
-
-  li p {
-    margin-top: 8px;
   }
 
   .website {
