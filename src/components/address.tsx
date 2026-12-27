@@ -23,7 +23,8 @@ export default function Address() {
       </div>
       <div className={styles.bits}>
         <AddressBits ip={ip} />
-        IPv6 har 128 bit mod kun 32 i IPv4. Det giver plads til op til 3,4 × 10³⁸ adresser, hvor IPv4 kun har 4,3 milliarder.
+        {isIPv6 === false ? 'IPv4 fylder 32 bit. De tomme pladser er det, IPv6 lægger til: op til' : 'IPv6 har 128 bit mod kun 32 i IPv4. Det giver plads til op til'}{' '}
+        3,4 × 10³⁸ adresser, hvor IPv4 kun har 4,3 milliarder.
         <a href="https://da.wikipedia.org/wiki/IPv6">Læs mere på Wikipedia</a>
       </div>
     </div>

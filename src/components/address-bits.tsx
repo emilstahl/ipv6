@@ -8,17 +8,37 @@ function groups(ip: string) {
     .map(value => parseInt(value, 16))
 }
 
+// 8 rows of 16 bits, the size of an IPv6 address. IPv4 only fills the first two.
+function rows(ip = '') {
+  const v6 = ip.includes(':')
+  const size = v6 ? 16 : 8
+  const values = ip ? groups(ip) : []
+  const bits = values.map(value => value.toString(2).padStart(size, '0')).join('')
+  return Array.from({ length: 8 }, (_, row) => {
+    const perRow = 16 / size
+    const label = values.slice(row * perRow, (row + 1) * perRow)
+      .map(value => value.toString(v6 ? 16 : 10)).join('.')
+    const bytes = [0, 8].map(offset =>
+      Array.from({ length: 8 }, (_, i) => bits[row * 16 + offset + i]))
+    return { label, bytes }
+  })
+}
+
 export default function AddressBits({ ip }: { ip?: string }) {
-  const v6 = ip?.includes(':')
+  const one = ip?.includes(':') ? styles.green : styles.orange
   return (
     <>
       <div className={styles.heading}>Din adresse i bits <code>{ip}</code></div>
       <div className={styles.matrix}>
-        {ip && groups(ip).map((value, index) => <div key={index}>
-          <code>{value.toString(v6 ? 16 : 10)}</code>
-          {value.toString(2).padStart(v6 ? 16 : 8, '0').split('').map((bit, i) =>
-            <i key={i} className={bit === '1' ? styles.one : ''}/>)}
-        </div>)}
+        <div className={styles.rows} aria-hidden="true">
+          {rows(ip).map(({ label, bytes }, row) => <div className={styles.row} key={row}>
+            <code>{label}</code>
+            {bytes.map((byte, i) => <div className={styles.byte} key={i}>
+              {byte.map((bit, j) =>
+                <i key={j} className={bit === '1' ? one : bit === '0' ? styles.zero : styles.empty}/>)}
+            </div>)}
+          </div>)}
+        </div>
       </div>
     </>
   )

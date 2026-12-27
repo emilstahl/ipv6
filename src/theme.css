@@ -8,6 +8,8 @@
   --paper: #f5f6fa;
   --soft: #b9c4dc;
   --zero: #2b3d66;
+  --orange: #ff8934;
+  --control: #8d97ab;
   font: 16px/1.5 'Inter Variable', sans-serif;
   color: var(--ink);
   background: var(--paper);
