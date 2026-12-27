@@ -9,7 +9,7 @@
 
 - Always commit your changes before finishing a task.
 - Follow Conventional Commits.
-- Include a `Co-authored-by: Name <email>` trailer for each agent that contributed to the commit.
+- Do not attribute commits or pull requests to AI agents: no `Co-authored-by` trailers, session links or "Generated with" footers, and never use an agent as the commit author.
 
 ## ISP data
 
