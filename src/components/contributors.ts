@@ -5,7 +5,6 @@ import hidden from './hidden-contributors.json';
 export interface Contributor {
   username: string;
   name: string;
-  description: string;
   image: string;
   website?: string;
   profile: string;
@@ -19,7 +18,6 @@ interface ListedContributor {
 interface User {
   login: string;
   name: string | null;
-  bio: string | null;
   avatar_url: string;
   blog: string | null;
   html_url: string;
@@ -85,7 +83,6 @@ export async function getContributors(): Promise<Contributor[]> {
         return {
           username: user.login,
           name: user.name?.trim() || user.login,
-          description: user.bio?.trim() ?? '',
           image: user.avatar_url,
           website: websiteOf(user.blog),
           profile: user.html_url,
