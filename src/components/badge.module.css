@@ -1,0 +1,12 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.neutral { background: var(--line); color: var(--muted); font-weight: 400 }
+.warning { background: #fff0ce; color: #915d00; font-weight: 600 }
