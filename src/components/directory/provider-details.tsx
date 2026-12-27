@@ -16,10 +16,6 @@ export default function ProviderDetails({ provider }: { provider: Provider }) {
             )}
             <b>Kommentar</b>
             <p>{provider.comment || 'Ingen kommentar.'}</p>
-          </div>
-          <div>
-            <b>Præfiks</b>
-            {provider.assignedprefix || 'Ukendt'}
             <b>Kilder</b>
             {provider.sources?.map((source, index) => {
               const title = sourceTitle(source.name);
@@ -37,7 +33,16 @@ export default function ProviderDetails({ provider }: { provider: Provider }) {
                 </div>
               );
             })}
-            <a href={pathOf(provider)}>Se siden om udbyderen</a>
+          </div>
+          <div>
+            <b>Præfiks</b>
+            {provider.assignedprefix || 'Ukendt'}
+            <a href={pathOf(provider)}>Flere detaljer</a>
+            {provider.url && (
+              <a href={provider.url} target="_blank" rel="noreferrer">
+                <ArrowUpRight size={14} /> Udbyderens hjemmeside
+              </a>
+            )}
           </div>
         </div>
       </td>
