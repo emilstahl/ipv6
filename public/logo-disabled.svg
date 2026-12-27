@@ -1,4 +1,9 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="529" height="101" viewBox="0 0 529 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  @media (prefers-color-scheme: dark) {
+    path[fill="#0E1D3B"] { fill: #edf2ff }
+  }
+</style>
 <g id="Logo">
 <g id="IPv6-adresse.dk">
 <path d="M145.283 31.1818H137.287V69H145.283V31.1818Z" fill="#0E1D3B"/>

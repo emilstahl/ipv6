@@ -39,7 +39,6 @@
     --chart-stroke: #59e89e;
     --chart-fill: #154036;
   }
-  header img { background:white; padding:2px; border-radius:4px; object-fit:contain }
 }
 * { box-sizing: border-box }
 body,h1,h2,p { margin: 0 }
