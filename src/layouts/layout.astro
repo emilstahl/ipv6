@@ -3,7 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../theme.css';
 import Logo from '../components/logo';
-import { version } from '../../package.json';
+import Footer from '../components/footer.astro';
 
 interface Props {
   title: string;
@@ -42,18 +42,6 @@ const github = 'https://github.com/emilstahl/ipv6';
     <main>
       <slot />
     </main>
-    <footer class="wrap bar">
-      <div>
-        © 2013 - {new Date().getFullYear()} IPv6-adresse.dk <a href="https://x.com/ipv6dk">@ipv6dk</a>{' '}
-        <a href="mailto:ipv6@ipv6-adresse.dk">ipv6@ipv6-adresse.dk</a>
-      </div>
-      <div>
-        <a href="/bidragydere">Bidragydere</a>
-        <span>v{version}</span>
-        <span>
-          Et projekt af Emil Stahl <a href="https://github.com/emilstahl">@emilstahl</a>
-        </span>
-      </div>
-    </footer>
+    <Footer />
   </body>
 </html>
