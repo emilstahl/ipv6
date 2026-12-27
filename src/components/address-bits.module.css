@@ -1,10 +1,16 @@
 .heading { display:flex; align-items:center; justify-content:space-between; color:var(--surface); font-weight:600; gap:10px }
-.matrix { margin:10px 0 16px; display:grid; gap:7px; min-height:193px; align-content:start }
-.matrix div { display:flex; align-items:center; gap:1.45% }
-.matrix code { width:12% }
-.matrix i { width:3.75%; aspect-ratio:1; border-radius:50%; background:var(--zero) }
-.matrix i:nth-child(10) { margin-left:1.45% }
-.matrix .one { background:var(--green) }
-@media(max-width:850px) {
-  .matrix { min-height:0 }
+.matrix { container-type:inline-size; margin:19px 0 25px }
+.rows { display:grid; gap:9px; max-width:458px }
+.row { display:grid; grid-template-columns:44px 1fr 1fr; column-gap:14px; align-items:center }
+.row code { line-height:1.3 }
+.byte { display:grid; grid-template-columns:repeat(8,1fr); gap:7px }
+.byte i { aspect-ratio:1; border-radius:50% }
+.zero { background:var(--zero) }
+.green { background:var(--green) }
+.orange { background:var(--orange) }
+.empty { border:1px solid var(--control); opacity:.45 }
+@container (max-width:400px) {
+  .rows { gap:6px }
+  .row { column-gap:10px; min-height:17px }
+  .byte { gap:3px }
 }
