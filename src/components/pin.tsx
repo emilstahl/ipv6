@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { logoFor } from './logos';
+import { logoFor } from '../utils/logos';
 
 export type PinStatus = 'full' | 'partial' | 'none';
 
