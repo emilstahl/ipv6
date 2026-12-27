@@ -45,7 +45,10 @@
 .comment { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .directory__table td:last-child { padding-right:40px }
 .directory__table td:last-child strong {
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  vertical-align:middle;
   margin-left:8px;
   padding:2px 6px;
   border-radius:4px;
