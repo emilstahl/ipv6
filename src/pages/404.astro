@@ -22,8 +22,8 @@ const digits = [four, zero, four].map((rows) => [...rows.join('')]);
       <h1>
         <span class="status">Fejl 404:</span> Pakken nåede aldrig frem
       </h1>
-      <p>Der er ingen rute til den side. 340 sekstillioner sekstillioner IPv6-adresser, og så ramte du lige den her.</p>
-      <code hidden></code>
+      <p>Der er ingen rute til den side. 340 sekstillioner IPv6-adresser, og så ramte du lige den her.</p>
+      <code id="path" hidden></code>
       <div class="actions">
         <a class="button" href="/">
           Gå til forsiden
@@ -35,7 +35,7 @@ const digits = [four, zero, four].map((rows) => [...rows.join('')]);
 </Layout>
 
 <script>
-  const path = document.querySelector('code')!;
+  const path = document.getElementById('path')!;
   path.textContent = `Destination unreachable: ${location.pathname}`;
   path.hidden = false;
 </script>
@@ -96,7 +96,7 @@ const digits = [four, zero, four].map((rows) => [...rows.join('')]);
     color: var(--soft);
   }
 
-  code {
+  #path {
     color: var(--orange);
   }
 
