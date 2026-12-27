@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ipv6-adresse-dk",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "ipv6-adresse.dk",
+      "custom_domain": true
+    }
+  ]
+}
