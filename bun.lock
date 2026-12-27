@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ipv6adresse-dk",
+      "name": "ipv6-adresse-dk",
       "dependencies": {
         "@astrojs/react": "^7.1.11",
         "@fontsource-variable/inter": "^6.0.1",
