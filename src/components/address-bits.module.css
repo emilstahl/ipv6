@@ -2,7 +2,7 @@
 .matrix { container-type:inline-size; margin:19px 0 25px }
 .rows { display:grid; gap:9px; max-width:470px }
 .row { display:grid; grid-template-columns:56px 1fr 1fr; column-gap:14px; align-items:center }
-.row code { line-height:1.3; white-space:nowrap }
+.row code { line-height:1.3; white-space:nowrap; text-align:right }
 .byte { display:grid; grid-template-columns:repeat(8,1fr); gap:7px }
 .byte i { aspect-ratio:1; border-radius:50% }
 .zero { background:var(--zero) }
