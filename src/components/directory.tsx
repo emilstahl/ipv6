@@ -144,7 +144,7 @@ function DirectoryList() {
               <td><Technology provider={provider} /></td>
               <td className={styles.comment}>{!open && provider.comment}</td>
               <td>{date ? new Date(date).toLocaleDateString('da-DK', { month: 'short', year: 'numeric' }) : 'Ukendt'}
-                {age >= 5 && <> <Badge icon={Clock} tone="warning">{age} år gammel</Badge></>}
+                {age >= 5 && <> <Badge icon={Clock} tone="warning" title={`Kilden er ${age} år gammel`}>{age} år</Badge></>}
               </td>
             </tr>
             {open && <tr><td colSpan={5}>
