@@ -4,9 +4,18 @@ import Address from '../components/address';
 import Stats from '../components/stats';
 import Directory from '../components/directory';
 const github = 'https://github.com/emilstahl/ipv6';
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'IPv6-adresse.dk',
+  url: new URL('/', Astro.site).href,
+  inLanguage: 'da',
+  sameAs: ['https://x.com/ipv6dk', github],
+};
 ---
 
 <Layout title="IPv6-adresse.dk – Hvem har IPv6?">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(website)} />
   <Address client:load />
   <div class="wrap">
     <Stats client:load />
