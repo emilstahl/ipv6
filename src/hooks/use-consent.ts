@@ -6,8 +6,14 @@ const storageKey = 'address-check-consent';
 const listeners = new Set<() => void>();
 let choice: Consent | undefined;
 
+// Do Not Track, or its successor Global Privacy Control, which TypeScript does not know yet.
+function asksNotToBeTracked() {
+  const { doNotTrack, globalPrivacyControl } = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return doNotTrack === '1' || globalPrivacyControl === true;
+}
+
 function readConsent(): Consent {
-  if (navigator.doNotTrack !== '1') return 'granted';
+  if (!asksNotToBeTracked()) return 'granted';
   try {
     const stored = localStorage.getItem(storageKey);
     if (stored === 'granted' || stored === 'denied') return stored;
