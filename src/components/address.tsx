@@ -1,14 +1,7 @@
+import AddressBits from './address-bits'
 import styles from './address.module.css'
 import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
-
-function groups(ip: string) {
-  if (!ip.includes(':')) return ip.split('.').map(Number)
-  const [left, right] = ip.split('::').map(part => part ? part.split(':') : [])
-  const end = right ?? []
-  return [...left, ...Array(8 - left.length - end.length).fill('0'), ...end]
-    .map(value => parseInt(value, 16))
-}
 
 export default function Address() {
   const [ip, setIp] = useState<string>()
@@ -39,14 +32,7 @@ export default function Address() {
         <a className="button" href="#udbydere">Find en udbyder med IPv6</a>
       </div>
       <div className={styles.bits}>
-        <div>Din adresse i bits <code>{ip}</code></div>
-        <div className={styles.matrix}>
-          {ip && groups(ip).map((value, index) => <div key={index}>
-            <code>{value.toString(v6 ? 16 : 10)}</code>
-            {value.toString(2).padStart(v6 ? 16 : 8, '0').split('').map((bit, i) =>
-              <i key={i} className={bit === '1' ? styles.one : ''}/>)}
-          </div>)}
-        </div>
+        <AddressBits ip={ip} />
         IPv6 har 128 bit mod kun 32 i IPv4. Det giver plads til op til 3,4 × 10³⁸ adresser, hvor IPv4 kun har 4,3 milliarder.
         <a href="https://da.wikipedia.org/wiki/IPv6">Læs mere på Wikipedia</a>
       </div>
