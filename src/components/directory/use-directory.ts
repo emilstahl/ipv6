@@ -7,7 +7,7 @@ export function useDirectoryFilters() {
   const [query, setQuery] = useQueryState('q', { defaultValue: '', clearOnDefault: true });
   const [status, setStatus] = useQueryState('ipv6', { defaultValue: 'all', clearOnDefault: true });
   const [technology, setTechnology] = useQueryState('tech', { defaultValue: 'all', clearOnDefault: true });
-  const [businessOnly, setBusinessOnly] = useQueryState('erhverv', parseAsBoolean.withDefault(false));
+  const [businessOnly, setBusinessOnly] = useQueryState('business', parseAsBoolean.withDefault(false));
   return { query, setQuery, status, setStatus, technology, setTechnology, businessOnly, setBusinessOnly };
 }
 export type Filters = ReturnType<typeof useDirectoryFilters>;
