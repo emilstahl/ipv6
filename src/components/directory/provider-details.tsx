@@ -1,6 +1,6 @@
 import styles from './details.module.css';
 import { ArrowUpRight } from 'lucide-react';
-import { type Provider, formatDate, pathOf, sourceTitle } from './providers';
+import { type Provider, formatDate, pathOf, sourceTitle } from '../../utils/providers';
 export default function ProviderDetails({ provider }: { provider: Provider }) {
   const note = provider.remark;
   return (

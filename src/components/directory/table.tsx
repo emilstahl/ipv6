@@ -1,8 +1,8 @@
 import styles from './table.module.css';
 import { ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
 import { useState } from 'react';
-import type { Provider } from './providers';
-import type { useDirectoryResults, Filters, SortKey } from './use-directory';
+import type { Provider } from '../../utils/providers';
+import type { useDirectoryResults, Filters, SortKey } from '../../hooks/use-directory';
 import ProviderRow from './provider-row';
 type TableProps = { filters: Filters; results: ReturnType<typeof useDirectoryResults> };
 export default function DirectoryTable({ filters, results }: TableProps) {

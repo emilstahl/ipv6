@@ -1,5 +1,5 @@
-import type { Provider } from '../directory/providers';
-import { labels, sortTechnologies, supportOn, type Support } from '../directory/technologies';
+import type { Provider } from './providers';
+import { labels, sortTechnologies, supportOn, type Support } from './technologies';
 
 const list = new Intl.ListFormat('da', { type: 'conjunction' });
 // "Fiber" reads as "fiber" mid-sentence, while "xDSL" keeps its casing.

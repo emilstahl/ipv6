@@ -1,5 +1,5 @@
 ---
-import type { Support } from '../directory/technologies';
+import type { Support } from '../../utils/technologies';
 
 const { support } = Astro.props as { support: Support };
 const label = { ja: 'Ja', nej: 'Nej', delvist: 'Delvist', ukendt: 'Ukendt' }[support];

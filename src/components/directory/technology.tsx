@@ -1,7 +1,7 @@
 import styles from './table.module.css';
 import { Cable } from 'lucide-react';
-import { type Provider } from './providers';
-import { labels, icons, technologyOrder, technologyStatus, statusIcons } from './technologies';
+import { type Provider } from '../../utils/providers';
+import { labels, icons, technologyOrder, technologyStatus, statusIcons } from '../../utils/technologies';
 import Badge from '../badge';
 type TechnologyProps = { provider: Provider; selected: string; onSelect: (technology: string) => void };
 

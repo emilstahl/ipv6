@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import type { APIRoute } from 'astro';
-import { pathOf, providers } from '../components/directory/providers';
+import { pathOf, providers } from '../utils/providers';
 
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 

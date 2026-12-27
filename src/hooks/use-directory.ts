@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { providers, businessProviders, rank } from './providers';
+import { providers, businessProviders, rank } from '../utils/providers';
 import { parseAsBoolean, parseAsStringLiteral, useQueryState } from 'nuqs';
 const sortKeys = ['name', 'status', 'date'] as const;
 export type SortKey = (typeof sortKeys)[number];

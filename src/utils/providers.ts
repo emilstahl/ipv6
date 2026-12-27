@@ -15,7 +15,7 @@ export type Provider = {
   sources?: Source[];
 };
 
-const files = import.meta.glob<Omit<Provider, 'slug' | 'file'>>('../../../data/*.json', {
+const files = import.meta.glob<Omit<Provider, 'slug' | 'file'>>('../../data/*.json', {
   eager: true,
   import: 'default',
 });
