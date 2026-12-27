@@ -1,3 +1,4 @@
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import process from 'node:process';
 import hidden from './hidden-contributors.json';
 
@@ -24,7 +25,7 @@ interface User {
   html_url: string;
 }
 
-async function github<T>(path: string): Promise<T> {
+async function request<T>(path: string): Promise<T> {
   // Without a token GitHub allows 60 requests an hour, about one build.
   const token = process.env.GITHUB_TOKEN;
   const response = await fetch(`https://api.github.com/${path}`, {
@@ -40,6 +41,25 @@ async function github<T>(path: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+const cacheDir = '.astro/github';
+const maxAge = 24 * 60 * 60 * 1000;
+
+// The dev server keeps responses on disk for a day, so restarts do not spend the rate limit.
+// Builds always fetch fresh data.
+async function github<T>(path: string): Promise<T> {
+  if (!import.meta.env.DEV) return request<T>(path);
+  const file = `${cacheDir}/${encodeURIComponent(path)}.json`;
+  try {
+    if (Date.now() - (await stat(file)).mtimeMs < maxAge) return JSON.parse(await readFile(file, 'utf8')) as T;
+  } catch {
+    // Missing or unreadable, so fetch it again.
+  }
+  const data = await request<T>(path);
+  await mkdir(cacheDir, { recursive: true });
+  await writeFile(file, JSON.stringify(data));
+  return data;
+}
+
 // GitHub profiles often leave out the scheme, e.g. "example.com".
 function websiteOf(blog: string | null) {
   const value = blog?.trim();
@@ -48,7 +68,7 @@ function websiteOf(blog: string | null) {
   if (url?.protocol === 'https:' || url?.protocol === 'http:') return url.href;
 }
 
-async function fetchContributors(): Promise<Contributor[]> {
+export async function getContributors(): Promise<Contributor[]> {
   const listed: ListedContributor[] = [];
   for (let page = 1; ; page++) {
     const batch = await github<ListedContributor[]>(`repos/emilstahl/ipv6/contributors?per_page=100&page=${page}`);
@@ -72,15 +92,4 @@ async function fetchContributors(): Promise<Contributor[]> {
         };
       }),
   );
-}
-
-let contributors: Promise<Contributor[]> | undefined;
-
-// Cached so the dev server does not spend the rate limit on every reload.
-export function getContributors() {
-  contributors ??= fetchContributors().catch((error) => {
-    contributors = undefined;
-    throw error;
-  });
-  return contributors;
 }
