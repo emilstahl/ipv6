@@ -1,5 +1,5 @@
 import styles from './directory.module.css'
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, Cable, ChevronDown, CircleDot, Clock, Phone, RadioTower, Satellite, Smartphone, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, Cable, Check, ChevronDown, CircleDot, CircleQuestionMark, Clock, Phone, RadioTower, Satellite, Smartphone, X } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
 import { parseAsBoolean, parseAsStringLiteral, useQueryState } from 'nuqs';
 import { NuqsAdapter } from 'nuqs/adapters/react';
@@ -32,6 +32,9 @@ const labels: Record<string, string> = {
 const icons = {
   fiber: Cable, coax: CircleDot, mobile: Smartphone, xdsl: Phone, fwa: RadioTower, satellite: Satellite
 };
+// Badges are listed in this order for every provider.
+const technologyOrder = Object.keys(labels);
+const statusIcons = { ja: Check, nej: X, ukendt: CircleQuestionMark };
 const businessProviders = ['Dstny (tidl. ipvision)', 'Flexfone', 'GlobalConnect', 'ipnordic', 'Sentia', 'TD-K', 'TDC Erhverv'];
 
 type TechnologyProps = { provider: Provider; selected: string; onSelect: (technology: string) => void };
@@ -42,19 +45,21 @@ function Technology({ provider, selected, onSelect }: TechnologyProps) {
     'K-Net': 'under test', Sentia: 'udvalgte pakker'
   };
   const hint = hints[provider.name];
-  return <div className={styles.technologies}>{provider.technologies?.map((item) => {
+  const sorted = [...provider.technologies ?? []].sort((a, b) => technologyOrder.indexOf(a) - technologyOrder.indexOf(b));
+  return <div className={styles.technologies}>{sorted.map((item) => {
     const status = provider.partial && !hint ? technologyStatus(provider.name, item) : null;
     const label = labels[item] ?? item;
     const active = selected === item;
+    const StatusIcon = status && statusIcons[status];
     return <Badge key={item} icon={icons[item as keyof typeof icons] ?? Cable} pressed={active}
       title={active ? 'Vis alle teknologier' : `Vis kun ${label}`} onClick={() => onSelect(active ? 'all' : item)}>
       {label}
-      {status && <> <span className={styles[status]}>{status}</span></>}
+      {status && StatusIcon && <StatusIcon className={styles[status]} size={12} role="img" aria-label={`IPv6: ${status}`} />}
     </Badge>;
-  })}{hint && <strong>({hint})</strong>}</div>;
+  })}{hint && <small className={styles.hint}>{hint.charAt(0).toUpperCase() + hint.slice(1)}</small>}</div>;
 }
 
-function technologyStatus(name: string, item: string) {
+function technologyStatus(name: string, item: string): keyof typeof statusIcons {
   if (name === 'YouSee') return item === 'mobile' ? 'ja' : item === 'coax' ? 'nej' : 'ukendt';
   if (item === 'fiber') return 'ja';
   if (item === 'coax' || item === 'xdsl') return 'nej';
