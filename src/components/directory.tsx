@@ -2,7 +2,7 @@ import styles from './directory.module.css';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import DirectoryFilters from './directory/filters';
 import DirectoryTable from './directory/table';
-import { useDirectoryFilters, useDirectoryResults } from './directory/use-directory';
+import { useDirectoryFilters, useDirectoryResults } from '../hooks/use-directory';
 function DirectoryList() {
   const filters = useDirectoryFilters();
   const results = useDirectoryResults(filters);

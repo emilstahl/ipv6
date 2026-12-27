@@ -1,9 +1,9 @@
 import styles from './table.module.css';
 import { BriefcaseBusiness, ChevronDown, Info, Clock } from 'lucide-react';
-import { businessProviders, statusOf, type Provider } from './providers';
+import { businessProviders, statusOf, type Provider } from '../../utils/providers';
 import Technology from './technology';
 import ProviderDetails from './provider-details';
-import type { Filters } from './use-directory';
+import type { Filters } from '../../hooks/use-directory';
 import { logoFor } from '../../utils/logos';
 import Badge from '../badge';
 function statusClass(provider: Provider) {

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/layout.astro';
-import { getContributors } from '../components/contributors';
+import { getContributors } from '../utils/contributors';
 
 const contributors = await getContributors();
 ---

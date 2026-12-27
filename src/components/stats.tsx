@@ -1,6 +1,6 @@
 import styles from './stats.module.css';
 import Pin, { type PinStatus } from './pin';
-import { providers as allProviders, pathOf, type Provider } from './directory/providers';
+import { providers as allProviders, pathOf, type Provider } from '../utils/providers';
 
 // Providers without a website have no pin logo to show.
 const providers = allProviders.filter((provider): provider is Provider & { url: string } => Boolean(provider.url));

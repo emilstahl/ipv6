@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight, MessageSquare } from 'lucide-react';
-import { formatDate, sourceTitle, type Provider } from '../directory/providers';
+import { formatDate, sourceTitle, type Provider } from '../../utils/providers';
 
 const { sources = [] } = Astro.props as { sources?: Provider['sources'] };
 const items = sources.map(({ name, url, date }) => {

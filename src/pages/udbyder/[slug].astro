@@ -2,9 +2,9 @@
 import Layout from '../../layouts/layout.astro';
 import ConnectionCheck from '../../components/connection-check';
 import Pin from '../../components/pin';
-import { formatDate, providers, type Provider } from '../../components/directory/providers';
-import { labels, sortTechnologies, supportOn } from '../../components/directory/technologies';
-import { ageOf, alternatives, lastReported, pageText } from '../../components/provider/content';
+import { formatDate, providers, type Provider } from '../../utils/providers';
+import { labels, sortTechnologies, supportOn } from '../../utils/technologies';
+import { ageOf, alternatives, lastReported, pageText } from '../../utils/provider-content';
 import ProviderList from '../../components/provider/provider-list.astro';
 import Sources from '../../components/provider/sources.astro';
 import Status from '../../components/provider/status.astro';

@@ -1,8 +1,8 @@
 import styles from './filters.module.css';
 import { BriefcaseBusiness, X } from 'lucide-react';
-import { statusOptions, technologies } from './providers';
-import { labels } from './technologies';
-import type { Filters } from './use-directory';
+import { statusOptions, technologies } from '../../utils/providers';
+import { labels } from '../../utils/technologies';
+import type { Filters } from '../../hooks/use-directory';
 import Badge from '../badge';
 export default function DirectoryFilters({ filters, count }: { filters: Filters; count: number }) {
   const { query, setQuery, status, setStatus, technology, setTechnology, businessOnly, setBusinessOnly } = filters;
