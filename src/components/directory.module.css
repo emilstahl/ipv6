@@ -23,7 +23,7 @@
 .directory__table th:first-child { width:24.6%; padding-left:16px }
 .directory__table th:nth-child(2) { width:7.9% }
 .directory__table th:nth-child(3) { width:20.7% }
-.directory__table th:last-child { width:19% }
+.directory__table th:last-child { width:245px }
 .directory__table tbody tr { border-bottom:1px solid var(--line) }
 .directory__table tbody th button { gap:10px; font-weight:600; overflow-wrap:anywhere }
 .directory__table img { object-fit:contain; border-radius:4px }
@@ -43,6 +43,15 @@
 .comment, .ukendt { color:var(--muted) }
 .comment { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .directory__table td:last-child { padding-right:40px }
+.directory__table td:last-child strong {
+  display:inline-block;
+  margin-left:8px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#fff0ce;
+  font-size:13px;
+  white-space:nowrap;
+}
 .directory__table td:has(.details) { padding:4px 48px 26px }
 .details { display:grid; grid-template-columns:52% 1fr; gap:6%; overflow-wrap:anywhere }
 .details b, .details a { font-size:14px; font-weight:600 }
@@ -56,7 +65,6 @@
   .directory__table th:first-child { width:32% }
   .directory__table th:nth-child(2) { width:12% }
   .directory__table th:nth-child(3) { width:29% }
-  .directory__table th:last-child { width:27% }
 }
 @media(max-width:850px) {
   .directory__filters { grid-template-columns:1fr; gap:16px }
