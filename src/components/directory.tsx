@@ -133,7 +133,9 @@ function DirectoryList() {
           return <Fragment key={provider.name}>
             <tr className={open ? styles.open : styles.row} onClick={() => setExpanded(open ? null : provider)}>
               <th scope="row"><button aria-expanded={open}>
-                {logo && <img src={logo} alt="" width="22" height="22" />}
+                {logo
+                  ? <img src={logo} alt="" width="22" height="22" />
+                  : <span className={styles.avatar} aria-hidden="true">{provider.name.charAt(0)}</span>}
                 {provider.name}{business && <small>Erhverv</small>}
                 <ChevronDown size={18} aria-hidden="true" />
               </button></th>

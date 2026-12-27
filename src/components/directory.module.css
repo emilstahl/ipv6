@@ -27,6 +27,7 @@
 .directory__table tbody tr { border-bottom:1px solid var(--line) }
 .directory__table tbody th button { gap:10px; font-weight:600; overflow-wrap:anywhere }
 .directory__table img { object-fit:contain; border-radius:4px }
+.avatar { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:4px; background:var(--line); color:var(--ink); font-size:13px; font-weight:700; line-height:1 }
 .directory__table tbody tr:has(th) { position:relative; cursor:pointer }
 .directory__table tbody th svg { position:absolute; right:16px; top:calc(50% - 9px) }
 .directory__table tbody .open { border:0 }
