@@ -31,13 +31,10 @@
 .check small {
   display: block;
   margin-top: 4.5px;
-  max-width: 135px;
   font-size: 13.5px;
   letter-spacing: -0.035em;
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .compact {

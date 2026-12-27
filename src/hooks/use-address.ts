@@ -1,27 +1,33 @@
 import { useEffect, useState } from 'react';
 
-let lookup: Promise<string> | undefined;
+type Connection = { ip: string; isp: string };
 
-async function fetchAddress() {
+let lookup: Promise<Connection> | undefined;
+
+async function fetchConnection(): Promise<Connection> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch('https://api64.ipify.org?format=json', { signal: controller.signal });
-    const result = await response.json();
-    return response.ok && typeof result.ip === 'string' ? result.ip : '';
+    const response = await fetch('https://xzz.dk/ipv6/', { signal: controller.signal });
+    const body = await response.text();
+    // The endpoint answers with JSONP, updateIPData({...}); parse the payload instead of executing it.
+    const result = JSON.parse(body.slice(body.indexOf('(') + 1, body.lastIndexOf(')')));
+    if (!response.ok || typeof result.address !== 'string') return { ip: '', isp: '' };
+    return { ip: result.address, isp: typeof result.isp_name === 'string' ? result.isp_name : '' };
   } catch {
-    return '';
+    return { ip: '', isp: '' };
   } finally {
     window.clearTimeout(timeout);
   }
 }
 
 export default function useAddress() {
-  const [ip, setIp] = useState<string>();
+  const [connection, setConnection] = useState<Connection>();
   useEffect(() => {
-    lookup ??= fetchAddress();
-    lookup.then(setIp);
+    lookup ??= fetchConnection();
+    lookup.then(setConnection);
   }, []);
 
-  return { ip, isIPv6: ip ? ip.includes(':') : undefined };
+  const ip = connection?.ip;
+  return { ip, isp: connection?.isp, isIPv6: ip ? ip.includes(':') : undefined };
 }
