@@ -3,6 +3,7 @@
   "name": "Sentia",
   "url": "https://sentia.com/dk/",
   "ipv6": true,
+  "remark": "Udvalgte pakker",
   "comment": "Vi tilbyder IPv6 til kunder der har specifikke trafikpakker. ",
   "partial": true,
   "b2b": true,

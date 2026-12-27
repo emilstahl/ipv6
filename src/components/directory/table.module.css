@@ -1,0 +1,246 @@
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table thead button,
+.name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0 10px;
+  height: 56px;
+  font-weight: 400;
+}
+
+.table thead th {
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--control);
+}
+
+.table th:first-child {
+  width: 24.6%;
+  padding-left: 16px;
+}
+
+.table th:nth-child(2) {
+  width: 7.9%;
+}
+
+.table th:nth-child(3) {
+  width: 25%;
+}
+
+.table th:last-child {
+  width: 245px;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.provider,
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.provider {
+  column-gap: 10px;
+}
+
+.table .name {
+  gap: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.table img {
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.table tbody tr:has(th) {
+  position: relative;
+  cursor: pointer;
+}
+
+.name > svg {
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 9px);
+}
+
+.table tbody .open {
+  border: 0;
+}
+
+.open .name > svg {
+  transform: rotate(180deg);
+}
+
+.open,
+.open + tr,
+.row:hover {
+  background: var(--surface);
+}
+
+.table small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.table strong,
+.status--delvis {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.status i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentcolor;
+  background: currentcolor;
+}
+
+.status--nej,
+.nej {
+  color: var(--negative);
+}
+
+.status--nej i {
+  background: none;
+}
+
+.status--delvis i {
+  background: linear-gradient(to right, currentcolor 50%, transparent 50%);
+}
+
+.status--ja,
+.ja {
+  color: var(--success);
+}
+
+.comment,
+.ukendt {
+  color: var(--muted);
+}
+
+.comment {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table td:last-child {
+  padding-right: 40px;
+}
+
+.table td:last-child > span {
+  margin-left: 4px;
+}
+
+@media (max-width: 1100px) {
+  .table th:nth-child(4),
+  .comment {
+    display: none;
+  }
+
+  .table th:first-child {
+    width: 32%;
+  }
+
+  .table th:nth-child(2) {
+    width: 12%;
+  }
+
+  .table th:nth-child(3) {
+    width: 29%;
+  }
+}
+
+@media (max-width: 850px) {
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 30px 12px 0;
+    gap: 6px;
+  }
+
+  .table tbody tr > :is(th, td) {
+    width: auto;
+    height: auto;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .name > svg {
+    right: 4px;
+  }
+
+  .table .name {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .table td:last-child {
+    text-align: right;
+  }
+
+  .table .open + tr {
+    display: block;
+    padding: 12px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .table img {
+    background: white;
+    padding: 2px;
+  }
+}

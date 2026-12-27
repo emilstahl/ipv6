@@ -3,6 +3,7 @@
   "name": "K-Net",
   "url": "https://k-net.dk",
   "ipv6": true,
+  "remark": "Under test",
   "comment": "IPv6 er under test pt.",
   "partial": true,
   "technologies": ["fiber"],

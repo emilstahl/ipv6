@@ -45,6 +45,11 @@
         "enum": ["fiber", "coax", "xdsl", "mobile", "fwa", "satellite"]
       }
     },
+    "remark": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short qualification of partial IPv6 support"
+    },
     "comment": {
       "type": "string",
       "description": "Comment on the IPv6 support"
