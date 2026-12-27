@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../theme.css';
 import Logo from '../components/logo';
+import { version } from '../../package.json';
 
 interface Props {
   title: string;
@@ -48,6 +49,7 @@ const github = 'https://github.com/emilstahl/ipv6';
       </div>
       <div>
         <a href="/bidragydere/">Bidragydere</a>
+        <span>v{version}</span>
         <span>
           Et projekt af Emil Stahl <a href="https://github.com/emilstahl">@emilstahl</a>
         </span>
