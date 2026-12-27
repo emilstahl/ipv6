@@ -9,59 +9,65 @@
 .directory__technology select { appearance: none; padding-right: 36px; }
 .directory__technology::after { position: absolute; right: 14px; bottom: 17px; width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); content: ''; pointer-events: none; }
 .directory__segments { display: flex; overflow: hidden; border: 1px solid var(--control, #8d97ab); border-radius: 8px; }
-.directory__segments button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-left: 1px solid var(--control, #8d97ab); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.directory__segments button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; font-weight: 600; padding: 0 14px; border: 0; border-left: 1px solid var(--control, #8d97ab); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
 .directory__segments button:first-child { border-left: 0; }
 .directory__segments button small { color: var(--muted); font-size: 13px; }
 .directory__segments button.is-active { background: var(--ink); color: var(--surface); }
 .directory__segments button.is-active small { color: inherit; opacity: .8; }
 .directory__result-count { margin: 0 0 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-.directory__table-wrap { width: 100%; overflow-x: auto; }
-.directory__table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.5; }
-.directory__table th, .directory__table td { padding: 16px 8px; text-align: left; vertical-align: top; }
-.directory__table thead th { padding-top: 11px; padding-bottom: 11px; border-bottom: 1px solid var(--control, #8d97ab); font-size: 14px; font-weight: 600; }
-.directory__table thead th:first-child, .directory__table tbody th { padding-left: 0; }
-.directory__table thead th:nth-child(1) { width: 17%; }
-.directory__table thead th:nth-child(2) { width: 8%; }
-.directory__table thead th:nth-child(3) { width: 8%; }
-.directory__table thead th:nth-child(4) { width: 10%; }
-.directory__table thead th:nth-child(5) { width: 41%; }
-.directory__table thead th:nth-child(6) { width: 16%; }
-.directory__table thead button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.directory__table tbody tr { border-bottom: 1px solid var(--line); }
-.directory__table tbody th { font-weight: 600; }
-.directory__provider-name { display: block; }
-.directory__status { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-weight: 600; white-space: nowrap; }
-.directory__status i { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 6px; }
-.directory__status--nej { color: var(--muted); }
-.directory__status--delvis { color: #86590a; }
-.directory__soft, .directory__source { color: var(--muted); }
-.directory__comment { overflow-wrap: anywhere; }
-.directory__comment > span:first-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.directory__source { display: block; margin-top: 8px; font-size: 13px; }
-.directory__source a { color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.directory__date { white-space: nowrap; }
-.directory__mobile-list { display: none; }
-.directory__more { display: block; margin: 24px auto 0; padding: 12px 22px; border: 1px solid var(--control, #8d97ab); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
-.directory__more:hover { border-color: var(--green); color: var(--green); }
-@media (max-width: 900px) {
-  .directory__filters { grid-template-columns: minmax(200px, 1fr) minmax(0, 1fr); }
-  .directory__technology { grid-column: 2; }
-  .directory__status-filter { grid-row: 2; grid-column: 1; }
+.directory__segments button:focus-visible { outline-offset: -3px }
+.directory__table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:15px }
+.directory__table button { display:flex; align-items:center; gap:4px; background:none; color:inherit; font:inherit; border:0; padding:0; cursor:pointer; text-align:left }
+.directory__table th, .directory__table td { text-align:left; padding:0 10px; height:56px; font-weight:400 }
+.directory__table thead th { height:40px; font-size:14px; font-weight:600; border-bottom:1px solid #abb5c7 }
+.directory__table th:first-child { width:24.6%; padding-left:16px }
+.directory__table th:nth-child(2) { width:7.9% }
+.directory__table th:nth-child(3) { width:20.7% }
+.directory__table th:last-child { width:19% }
+.directory__table tbody tr { border-bottom:1px solid var(--line) }
+.directory__table tbody th button { gap:10px; font-weight:600; overflow-wrap:anywhere }
+.directory__table img { object-fit:contain; border-radius:4px }
+.directory__table tbody tr:has(th) { position:relative; cursor:pointer }
+.directory__table tbody th svg { position:absolute; right:16px; top:calc(50% - 9px) }
+.directory__table tbody .open { border:0 }
+.open svg { transform:rotate(180deg) }
+.open, .open + tr, .row:hover { background:var(--surface) }
+.directory__table small { color:var(--muted); font-size:13px; font-weight:400 }
+.directory__table strong, .directory__status--delvis { color:#915d00; font-weight:600 }
+.directory__status { display:flex; align-items:center; gap:8px; font-weight:600 }
+.directory__status i { width:12px; height:12px; border-radius:50%; border:2px solid currentColor; background:currentColor }
+.directory__status--nej, .nej { color:#d90049 }
+.directory__status--nej i { background:none }
+.directory__status--delvis i { background:linear-gradient(to right,currentColor 50%,transparent 50%) }
+.directory__status--ja, .ja { color:#00763d }
+.comment, .ukendt { color:var(--muted) }
+.comment { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.directory__table td:last-child { padding-right:40px }
+.directory__table td:has(.details) { padding:4px 48px 26px }
+.details { display:grid; grid-template-columns:52% 1fr; gap:6%; overflow-wrap:anywhere }
+.details b, .details a { font-size:14px; font-weight:600 }
+.details b { display:block; margin-bottom:4px }
+.details b + b, .details b:not(:first-child), .details div > a { display:block; margin-top:16px }
+.details small { margin-left:8px }
+.details svg { vertical-align:middle }
+.details a { text-underline-offset:3px }
+@media(max-width:1100px) {
+  .directory__table th:nth-child(4), .comment { display:none }
+  .directory__table th:first-child { width:32% }
+  .directory__table th:nth-child(2) { width:12% }
+  .directory__table th:nth-child(3) { width:29% }
+  .directory__table th:last-child { width:27% }
 }
-@media (max-width: 700px) {
-  .directory h2 { font-size: 34px; }
-  .directory__filters { grid-template-columns: 1fr; gap: 16px; }
-  .directory__technology, .directory__status-filter { grid-column: auto; grid-row: auto; }
-  .directory__segments button { flex: 1; padding: 0 8px; font-size: 13px; }
-  .directory__table-wrap { display: none; }
-  .directory__mobile-list { display: flex; flex-direction: column; }
-  .directory__mobile-card { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .directory__mobile-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .directory__mobile-card h3 { margin: 0; font-size: 16px; }
-  .directory__mobile-card dl { display: flex; gap: 28px; margin: 12px 0; }
-  .directory__mobile-card dl div { display: flex; flex-direction: column; gap: 2px; }
-  .directory__mobile-card dt { color: var(--muted); font-size: 12px; }
-  .directory__mobile-card dd { margin: 0; font-size: 14px; }
-  .directory__mobile-card > p { margin: 12px 0 0; font-size: 14px; line-height: 1.5; }
-  .directory__mobile-card .directory__source { margin-top: 8px; }
+@media(max-width:850px) {
+  .directory__filters { grid-template-columns:1fr; gap:16px }
+  .directory__segments button { flex:1; padding:0 4px; font-size:13px; gap:3px }
+  .directory__segments small { font-size:11px }
+  .directory__table thead { display:none }
+  .directory__table tbody tr { display:grid; grid-template-columns:1fr auto; padding:12px 30px 12px 0; gap:6px }
+  .directory__table tbody tr > :is(th,td) { width:auto; height:auto; padding:0; font-size:13px }
+  .directory__table tbody th svg { right:4px }
+  .directory__table tbody th button { flex-wrap:wrap; gap:6px }
+  .directory__table td:last-child { text-align:right }
+  .directory__table .open + tr { display:block; padding:12px }
+  .details { grid-template-columns:1fr; gap:16px }
 }
