@@ -103,3 +103,47 @@ jobs:
       - run: bun install --cwd .github/ci --frozen-lockfile --ignore-scripts
       - run: bun .github/ci/node_modules/playwright/cli.js install --with-deps chromium
       - run: bun .github/ci/browser.mjs ${{ matrix.check }}
+
+  report:
+    needs: [commits, data, build, browser]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Write the report
+        run: |
+          {
+            echo '<!-- ci-report -->'
+            echo "### CI report for ${SHA:0:7}"
+            echo
+            echo '| Check | Result | Time | Failed step |'
+            echo '| --- | --- | --- | --- |'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq '
+              .jobs[] | select(.name != "report")
+              | "| [\(.name)](\(.html_url)) | "
+                + ({success: "✅ Passed", failure: "❌ Failed", skipped: "⏭️ Skipped"}[.conclusion] // .conclusion)
+                + " | "
+                + (if .conclusion == "skipped" then "–" else "\((.completed_at | fromdate) - (.started_at | fromdate)) s" end)
+                + " | "
+                + ([.steps[]? | select(.conclusion == "failure") | .name | gsub("\\|"; "\\|")] | join(", "))
+                + " |"'
+          } > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      # Forks and Dependabot get a read-only token, so they only get the run summary.
+      - name: Post the report on the pull request
+        if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        env:
+          PR: ${{ github.event.number }}
+        run: |
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ci-report -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/report.md" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/report.md" --silent
+          fi
