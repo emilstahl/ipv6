@@ -1,9 +1,10 @@
 import styles from './directory.module.css'
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, ChevronDown, Clock } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BriefcaseBusiness, ChevronDown, Clock } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import { logoFor } from './logos';
+import Badge from './badge';
 
 type Source = { date?: string; name?: string; url?: string };
 type Provider = {
@@ -136,14 +137,14 @@ function DirectoryList() {
                 {logo
                   ? <img src={logo} alt="" width="22" height="22" />
                   : <span className={styles.avatar} aria-hidden="true">{provider.name.charAt(0)}</span>}
-                {provider.name}{business && <small>Erhverv</small>}
+                {provider.name}{business && <Badge icon={BriefcaseBusiness}>Erhverv</Badge>}
                 <ChevronDown size={18} aria-hidden="true" />
               </button></th>
               <td><span className={statusClass(provider)}><i />{statusOf(provider)}</span></td>
               <td><Technology provider={provider} /></td>
               <td className={styles.comment}>{!open && provider.comment}</td>
               <td>{date ? new Date(date).toLocaleDateString('da-DK', { month: 'short', year: 'numeric' }) : 'Ukendt'}
-                {age >= 5 && <strong> <Clock size={13} aria-hidden="true" />{age} år gammel</strong>}
+                {age >= 5 && <> <Badge icon={Clock} tone="warning">{age} år gammel</Badge></>}
               </td>
             </tr>
             {open && <tr><td colSpan={5}>
