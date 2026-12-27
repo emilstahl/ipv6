@@ -11,6 +11,7 @@
   --orange: #ff8934;
   --control: #8d97ab;
   font: 16px/1.5 'Inter Variable', sans-serif;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--paper);
 }
