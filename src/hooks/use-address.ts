@@ -8,7 +8,7 @@ async function fetchConnection(): Promise<Connection> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch('https://xzz.dk/ipv6/', { signal: controller.signal });
+    const response = await fetch('https://check.ipv6-adresse.dk/ipv6/', { signal: controller.signal });
     const body = await response.text();
     // The endpoint answers with JSONP, updateIPData({...}); parse the payload instead of executing it.
     const result = JSON.parse(body.slice(body.indexOf('(') + 1, body.lastIndexOf(')')));
