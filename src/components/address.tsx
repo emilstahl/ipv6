@@ -5,7 +5,9 @@ import ConnectionCheck from './connection-check';
 import useAddress from '../hooks/use-address';
 
 export default function Address() {
-  const { ip, isIPv6 } = useAddress();
+  const { status, ipv4, ipv6, isIPv6 } = useAddress();
+  // IPv4 is only drawn once we know there is no IPv6 to show.
+  const ip = ipv6?.ip ?? (status === 'ipv4' ? ipv4?.ip : undefined);
   return (
     <section className={styles.hero}>
       <div className={`wrap ${styles.intro}`}>
@@ -25,7 +27,7 @@ export default function Address() {
           </a>
         </div>
         <div className={styles.bits}>
-          <AddressBits ip={ip} />
+          <AddressBits ip={ip} pending={status === 'pending'} />
           {isIPv6 === false
             ? 'IPv4 fylder 32 bit. De tomme pladser er det, IPv6 lægger til: op til'
             : 'IPv6 har 128 bit mod kun 32 i IPv4. Det giver plads til op til'}{' '}

@@ -1,0 +1,35 @@
+.dialog {
+  width: min(480px, 90%);
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: #0009;
+}
+
+.dialog h2 {
+  font-size: 26px;
+}
+
+.dialog p {
+  margin-block: 16px 24px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.actions button {
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

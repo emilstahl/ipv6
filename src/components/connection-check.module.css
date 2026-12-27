@@ -1,49 +1,129 @@
 .check {
+  position: relative;
   display: flex;
   align-items: center;
   max-width: 465px;
-  min-height: 114px;
-  padding: 20px 39px;
-  gap: 39px;
+  min-height: 134px;
+  padding: 20px 24px;
+  gap: 24px;
   border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 1.5px 3px #00000024;
   font-size: 18px;
   line-height: normal;
-  letter-spacing: -0.035em;
 }
 
-.check-icon {
+.icon {
   flex: none;
   display: grid;
   place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
 }
 
-.check-icon img {
+.icon img {
   grid-area: 1 / 1;
 }
 
-.check div {
+.body {
+  flex: 1;
   min-width: 0;
+}
+
+.title {
+  display: block;
+  padding-right: 24px;
+  line-height: 24px;
+  letter-spacing: -0.035em;
+}
+
+.ipv6 {
+  display: block;
+  margin: 6px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 .check small {
   display: block;
-  margin-top: 4.5px;
-  max-width: 135px;
-  font-size: 13.5px;
-  letter-spacing: -0.035em;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--muted);
-  white-space: nowrap;
+}
+
+.check small code {
+  font-size: 12px;
+}
+
+.refresh {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.refresh:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.refresh:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.refresh[aria-disabled='true'] {
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .refresh[aria-disabled='true'] svg {
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.allow {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .compact {
-  min-height: 102px;
-  padding: 18px 35px;
-  gap: 35px;
+  min-height: 154px;
+  padding: 18px 20px;
+  gap: 20px;
   border-radius: 11px;
   font-size: 16px;
 }
@@ -53,5 +133,12 @@
     padding: 18px;
     gap: 16px;
     font-size: 16px;
+  }
+}
+
+/* A full IPv6 address also takes two lines on phones. Reserve both so the card does not grow when it arrives. */
+@media (max-width: 480px) {
+  .check {
+    min-height: 154px;
   }
 }
