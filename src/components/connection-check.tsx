@@ -1,12 +1,15 @@
 import { RotateCw } from 'lucide-react';
 import { Fragment } from 'react';
 import useAddress, { type Lookup, type Status } from '../hooks/use-address';
+import { setConsent } from '../hooks/use-consent';
 import styles from './connection-check.module.css';
 
 const titles: Record<Exclude<Status, 'pending'>, string> = {
   ipv6: 'Du har IPv6-understøttelse',
   ipv4: 'Du har desværre ikke IPv6',
   error: 'Kunne ikke hente din adresse',
+  ask: 'Afventer dit samtykke',
+  denied: 'Din forbindelse er ikke tjekket',
 };
 
 function network({ as_name, asn, country_code }: Lookup) {
@@ -19,12 +22,14 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
   const pending = status === 'pending';
   const main = ipv6 ?? ipv4;
   const busy = pending || ipv4Pending;
+  const checked = status === 'ipv6' || status === 'ipv4';
+  const skipped = status === 'ask' || status === 'denied';
   return (
     <div className={compact ? `${styles.check} ${styles.compact}` : styles.check}>
       {pending ? (
         <span className={`skeleton ${styles.icon}`} aria-hidden="true" />
       ) : (
-        status !== 'error' && (
+        checked && (
           <span className={styles.icon} aria-hidden="true">
             <img src={`/${status}.svg`} alt="" />
             <img src={status === 'ipv6' ? '/tick.svg' : '/cross.svg'} alt="" />
@@ -59,7 +64,12 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
             )}
           </>
         )}
-        {status !== 'error' && (
+        {status === 'denied' && (
+          <button type="button" className={styles.allow} onClick={() => setConsent('granted')}>
+            Tjek den nu via IPInfo
+          </button>
+        )}
+        {(pending || checked) && (
           <small>
             IPv4{' '}
             {ipv4Pending ? (
@@ -70,21 +80,23 @@ export default function ConnectionCheck({ compact = false }: { compact?: boolean
             {ipv6 && ipv4 && ipv4.asn !== ipv6.asn && ` (${ipv4.as_name})`}
           </small>
         )}
-        {status !== 'error' && (
+        {(pending || checked) && (
           <small>{pending || !main ? <span className="skeleton" style={{ width: '16em' }} /> : network(main)}</small>
         )}
       </div>
       {/* aria-disabled rather than disabled, so the button keeps focus while looking up. */}
-      <button
-        type="button"
-        className={styles.refresh}
-        onClick={busy ? undefined : refresh}
-        aria-disabled={busy}
-        aria-label="Tjek forbindelsen igen"
-        title="Tjek igen"
-      >
-        <RotateCw size={16} aria-hidden="true" />
-      </button>
+      {!skipped && (
+        <button
+          type="button"
+          className={styles.refresh}
+          onClick={busy ? undefined : refresh}
+          aria-disabled={busy}
+          aria-label="Tjek forbindelsen igen"
+          title="Tjek igen"
+        >
+          <RotateCw size={16} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

@@ -109,6 +109,17 @@
   white-space: nowrap;
 }
 
+.allow {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .compact {
   min-height: 154px;
   padding: 18px 20px;

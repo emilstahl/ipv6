@@ -1,4 +1,5 @@
 import useSWRImmutable from 'swr/immutable';
+import useConsent from './use-consent';
 
 export interface Lookup {
   ip: string;
@@ -7,7 +8,7 @@ export interface Lookup {
   country_code?: string;
 }
 
-export type Status = 'pending' | 'ipv6' | 'ipv4' | 'error';
+export type Status = 'pending' | 'ipv6' | 'ipv4' | 'error' | 'ask' | 'denied';
 
 type Version = 'v4' | 'v6';
 
@@ -70,16 +71,22 @@ async function fetchLookup([version, other]: [Version, Version]): Promise<Lookup
 const options = { dedupingInterval: 60_000 };
 
 export default function useAddress() {
-  const v4 = useSWRImmutable<Lookup | null>(['v4', 'v6'], fetchLookup, options);
-  const v6 = useSWRImmutable<Lookup | null>(['v6', 'v4'], fetchLookup, options);
+  const consent = useConsent();
+  // Nothing is looked up until the visitor has been asked, if their browser wants that.
+  const granted = consent === 'granted';
+  const v4 = useSWRImmutable<Lookup | null>(granted ? ['v4', 'v6'] : null, fetchLookup, options);
+  const v6 = useSWRImmutable<Lookup | null>(granted ? ['v6', 'v4'] : null, fetchLookup, options);
 
-  const status: Status = v6.data
-    ? 'ipv6'
-    : v6.data === undefined || v4.data === undefined
-      ? 'pending'
-      : v4.data
-        ? 'ipv4'
-        : 'error';
+  const status: Status =
+    consent === 'ask' || consent === 'denied'
+      ? consent
+      : v6.data
+        ? 'ipv6'
+        : v6.data === undefined || v4.data === undefined
+          ? 'pending'
+          : v4.data
+            ? 'ipv4'
+            : 'error';
 
   function refresh() {
     clearCache();
