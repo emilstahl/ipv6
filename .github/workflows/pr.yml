@@ -1,0 +1,103 @@
+name: Pull request
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/commitlint" @commitlint/cli@19 @commitlint/config-conventional@19
+          cd "$RUNNER_TEMP/commitlint"
+          echo "module.exports = { extends: ['@commitlint/config-conventional'], defaultIgnores: false }" > commitlint.config.cjs
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/commitlint/node_modules/.bin/commitlint" --config "$RUNNER_TEMP/commitlint/commitlint.config.cjs" --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}"
+
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/schema" ajv-cli@5
+          "$RUNNER_TEMP/schema/node_modules/.bin/ajv" validate -s public/schema.json -d 'data/**/*.json' --all-errors
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - id: format
+        run: |
+          bunx --no-install prettier --write 'data/**/*.json'
+          if ! git diff --quiet -- data; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/create-github-app-token@v2
+        id: bot
+        if: steps.format.outputs.changed && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        with:
+          app-id: ${{ vars.FORMAT_APP_ID }}
+          private-key: ${{ secrets.FORMAT_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - if: steps.bot.outputs.token
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git add -u -- ':(glob)data/**/*.json'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'style: format ISP data'
+          git -c credential.helper='!gh auth git-credential' push origin "HEAD:refs/heads/$BRANCH"
+      - if: steps.format.outputs.changed
+        run: |
+          echo "::error::Data required formatting. Run bun run format or check the bot commit."
+          exit 1
+
+  build:
+    needs: [commits, data]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bunx --no-install prettier --check .
+      - run: bun run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [e2e, accessibility]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - run: npm install --prefix .github/ci playwright@1.56.1 @axe-core/playwright@4.10.2
+      - run: .github/ci/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory dist &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8000/ -o /dev/null
+          node .github/ci/browser.mjs ${{ matrix.check }}
