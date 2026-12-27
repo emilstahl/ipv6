@@ -20,13 +20,13 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "gatsby": "^5.16.1",
-    "gatsby-plugin-manifest": "^5.16.0",
+    "gatsby": "^5.16.2",
+    "gatsby-plugin-manifest": "^5.17.0",
     "gatsby-plugin-react-svg": "^3.3.0",
-    "gatsby-plugin-sass": "^6.16.0",
-    "gatsby-plugin-sitemap": "^6.16.0",
-    "gatsby-source-filesystem": "^5.16.0",
-    "gatsby-transformer-json": "^5.16.0",
+    "gatsby-plugin-sass": "^6.16.1",
+    "gatsby-plugin-sitemap": "^6.16.1",
+    "gatsby-source-filesystem": "^5.16.1",
+    "gatsby-transformer-json": "^5.16.1",
     "gridjs": "^6.2.0",
     "gridjs-react": "^6.1.1",
     "normalize.css": "^8.0.1",
@@ -55,6 +55,6 @@
     "@parcel/reporter-dev-server": "^2.16.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.66.1"
   }
 }
