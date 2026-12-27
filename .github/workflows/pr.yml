@@ -12,7 +12,7 @@ jobs:
   commits:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -28,7 +28,7 @@ jobs:
   data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
@@ -41,7 +41,7 @@ jobs:
           if ! git diff --quiet -- data; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: bot
         if: steps.format.outputs.changed && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
         with:
@@ -65,7 +65,7 @@ jobs:
     needs: [commits, data]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The sitemap dates each provider page by the last commit to its data file.
           fetch-depth: 0
@@ -77,7 +77,7 @@ jobs:
       - run: bun run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: dist/
@@ -92,14 +92,14 @@ jobs:
       matrix:
         check: [e2e, accessibility]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: dist
       - uses: oven-sh/setup-bun@v2
-      - run: bun add --cwd .github/ci --ignore-scripts playwright@1.56.1 @axe-core/playwright@4.10.2
+      - run: bun install --cwd .github/ci --frozen-lockfile --ignore-scripts
       - run: bun .github/ci/node_modules/playwright/cli.js install --with-deps chromium
       - run: bun .github/ci/browser.mjs ${{ matrix.check }}
