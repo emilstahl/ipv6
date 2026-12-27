@@ -228,7 +228,18 @@
     gap: 6px;
   }
 
-  .table td:last-child {
+  /* Outweigh the desktop column widths and cell padding. */
+  .table tbody tr > th:first-child {
+    width: auto;
+    padding-left: 0;
+  }
+
+  .table tbody tr > td:nth-child(2) {
+    place-self: center end;
+  }
+
+  .table tbody tr > td:nth-child(5) {
+    padding-right: 0;
     text-align: right;
   }
 
