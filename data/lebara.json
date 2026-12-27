@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Lebara",
   "url": "https://www.lebara.dk",
   "ipv6": false,

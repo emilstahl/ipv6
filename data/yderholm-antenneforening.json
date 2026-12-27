@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Yderholm Antenneforening",
   "url": "https://yderholm-antenneforening.dk",
   "ipv6": true,

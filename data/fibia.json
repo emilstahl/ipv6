@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Fibia (Waoo)",
   "url": "https://www.fibia.dk",
   "ipv6": false,

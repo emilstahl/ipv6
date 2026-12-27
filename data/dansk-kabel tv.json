@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "DKTV (tidl. Dansk Kabel TV)",
   "url": "https://www.dktv.dk",
   "ipv6": false,

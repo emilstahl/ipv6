@@ -1,5 +1,5 @@
 {
-  "$schema": "./../schema.json",
+  "$schema": "../public/schema.json",
   "name": "Fiberby",
   "url": "https://fiberby.dk",
   "ipv6": true,
