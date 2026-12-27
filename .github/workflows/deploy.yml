@@ -4,7 +4,7 @@ on:
     branches: [master]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: production
@@ -13,16 +13,27 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Holds the release app's private key; restrict it to master.
+    environment: production
     steps:
       - uses: actions/checkout@v7
         with:
           ref: master
           fetch-depth: 0
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
       - name: Bump version from unreleased commits
         env:
           BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
         run: |
           base=$(git log --first-parent -1 --format=%H --grep='^chore(release): v' -- package.json)
           base=${base:-$BEFORE}
@@ -42,14 +53,17 @@ jobs:
           fi
 
           version=$(npm version "$bump" --no-git-tag-version --ignore-scripts)
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore(release): $version" -- package.json
-      - run: bun run build
+          bot="${APP_SLUG}[bot]"
+          id=$(gh api "users/$bot" --jq .id)
+          git config user.name "$bot"
+          git config user.email "$id+$bot@users.noreply.github.com"
+          git commit -m "chore(release): $version [skip ci]" -- package.json
+      - name: Push release commit
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: git -c credential.helper='!gh auth git-credential' push origin HEAD:master
+      - run: bun run deploy
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: git push origin HEAD:master
-      - run: bun run wrangler deploy
-        env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
