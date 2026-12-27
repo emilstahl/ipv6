@@ -38,12 +38,7 @@
 .support-row p { color: var(--muted); line-height: 1.55; margin-bottom: 10px }
 .support-row a { font-weight: 600; text-underline-offset: 3px }
 .pins { display: flex; flex-wrap: wrap; align-content: start; gap: 8px 2px }
-.pin { position: relative; width: 60px; height: 60px }
-.pin img { display: block }
-.pin span { position: absolute; inset: 0 50% 0 0; overflow: hidden }
-.pin-base { position: absolute; left: 13%; top: 4% }
-.pin-disc { position: absolute; left: 16px; top: 11px }
-.pin-logo { position: absolute; left: 22px; top: 17px; width: 16px; height: 16px; object-fit: contain; border-radius: 2px }
+.pin, .pin svg { display: block; width: 60px; height: 60px }
 .trend-section { padding-bottom: 112px }
 .stats-chart { display: block; width: 100% }
 .stats-gridline { stroke: var(--line) }

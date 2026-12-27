@@ -1,4 +1,5 @@
 import styles from './stats.module.css'
+import Pin, { type PinStatus } from './pin'
 
 type Source = { date?: string };
 type Provider = {
@@ -22,7 +23,7 @@ const order = [
 const host = (provider: Provider) => new URL(provider.url).hostname
 providers.sort((a, b) => order.indexOf(host(a)) - order.indexOf(host(b)))
 
-const groups = [
+const groups: { key: PinStatus; title: string; description: string; members: Provider[] }[] = [
   {
     key: 'full',
     title: 'Fuld IPv6-understøttelse',
@@ -50,18 +51,6 @@ const dates = providers.filter(p => p.ipv6)
 const supported = dates.length
 const firstKnownYear = new Date(dates[0]).getUTCFullYear()
 const currentYear = new Date().getFullYear()
-
-function Pin({ provider, partial }: { provider: Provider; partial: boolean }) {
-  const domain = host(provider)
-  return <a className={styles.pin} href={provider.url} title={provider.name} aria-label={provider.name}>
-    {partial ? <>
-      <img className={styles['pin-base']} src="/pins/Resten.svg" alt="" />
-      <span><img src="/pins/www.3.dk.svg" alt="" /></span>
-      <img className={styles['pin-disc']} src="/pins/Plade.svg" alt="" />
-      <img className={styles['pin-logo']} src={`/pins/${domain}.png`} alt="" />
-    </> : <img src={`/pins/${domain}.svg`} alt="" />}
-  </a>
-}
 
 function TrendChart({ mobile = false }: { mobile?: boolean }) {
   const width = mobile ? 350 : 1220;
@@ -120,7 +109,11 @@ export default function Stats() {
               <a href={`?ipv6=${key}#udbydere`}>Vis de {members.length} i listen</a>
             </div>
             <div className={styles.pins}>
-              {members.map(provider => <Pin key={provider.url} provider={provider} partial={key === 'partial'} />)}
+              {members.map(provider => (
+                <a key={provider.url} className={styles.pin} href={provider.url} title={provider.name} aria-label={provider.name}>
+                  <Pin name={provider.name} url={provider.url} status={key} />
+                </a>
+              ))}
             </div>
           </article>
         ))}
