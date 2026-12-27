@@ -1,0 +1,3 @@
+Contact: mailto:ipv6@ipv6-adresse.dk
+
+Canonical: https://ipv6-adresse.dk/.well-known/security.txt
