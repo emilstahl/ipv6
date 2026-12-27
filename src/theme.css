@@ -17,42 +17,25 @@ body,h1,h2,p { margin: 0 }
 .wrap { width: min(1220px, 90%); margin-inline: auto }
 a { color: inherit }
 header { background: var(--surface); border-bottom: 1px solid var(--line) }
-.bar,.bar a,.bar div,.intro,.bits > div:first-child,.check { display:flex; align-items:center }
-.bar,.intro,.bits > div:first-child { justify-content:space-between }
+.bar,.bar a,.bar div { display:flex; align-items:center }
+.bar { justify-content:space-between }
 .bar { min-height:71px; font-size:15px }
 .bar a { gap:8px; text-decoration:none }
 .bar div { gap:20px; flex-wrap:wrap }
 footer.bar { min-height:80px; border-top:1px solid var(--line) }
-.hero,.button { background:var(--ink); color:var(--surface) }
-.intro { padding-block:88px; gap:5% }
+.button { background:var(--ink); color:var(--surface) }
 h1,h2 { letter-spacing:-.035em }
 h1 { font-size:clamp(44px,4.45vw,64px); line-height:1.02 }
 h2 { font-size:42px; line-height:1.08 }
-.intro p,.contribute p { font-size:18px; line-height:1.55; margin:24px 0; max-width:520px; color:var(--soft) }
-.check { max-width:465px; min-height:114px; padding:20px 39px; gap:39px; border-radius:12px; background:var(--surface); color:var(--ink); font-size:18px }
-.check-icon { flex: none; padding: 8px; border-radius: 50%; background: var(--green) }
-.check small { display:block; font-size:13.5px; color:var(--muted); overflow-wrap:anywhere }
+.contribute p { font-size:18px; line-height:1.55; margin:24px 0; max-width:520px; color:var(--soft) }
 .button { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:600; text-decoration:none }
-.hero .button { margin-top:24px; background:var(--green); color:var(--ink) }
-.bits { width:min(480px,42%); font-size:15px; color:var(--soft) }
-.bits > div:first-child { color:var(--surface); font-weight:600; gap:10px }
 code { font:400 13px 'JetBrains Mono Variable', monospace; overflow-wrap:anywhere }
-.matrix { margin:10px 0 16px; display:grid; gap:7px; min-height:193px; align-content:start }
-.matrix div { display:flex; align-items:center; gap:1.45% }
-.matrix code { width:12% }
-.matrix i { width:3.75%; aspect-ratio:1; border-radius:50%; background:var(--zero) }
-.matrix i:nth-child(10) { margin-left:1.45% }
-.matrix .one { background:var(--green) }
-.bits a { display:block; margin-top:10px }
 .contribute { padding:88px 0; border-top:1px solid var(--line) }
 .contribute p { max-width:620px; color:var(--muted) }
 .contribute a + a { margin-left:20px; font-size:15px }
 @media(max-width:850px) {
-  .intro,.bar div,footer.bar { flex-direction:column; align-items:flex-start; gap:24px }
-  .intro,.contribute { padding-block:48px }
-  .bits { width:100%; max-width:480px }
-  .matrix { min-height:0 }
-  .check { padding:18px; gap:16px; font-size:16px }
+.bar div,footer.bar { flex-direction:column; align-items:flex-start; gap:24px }
+.contribute { padding-block:48px }
   .bar { font-size:13px }
   header img[width="189"] { width:148px; height:auto }
   h2 { font-size:32px }
